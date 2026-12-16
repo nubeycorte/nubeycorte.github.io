@@ -208,7 +208,7 @@ chips();render();
   b.addEventListener('input',()=>{const q=b.value.trim().toLowerCase();document.querySelectorAll('#list .item').forEach(it=>{it.style.display=!q||it.innerText.toLowerCase().includes(q)?'':'none'});document.querySelectorAll('#list section').forEach(s=>{const vis=[...s.querySelectorAll('.item')].some(i=>i.style.display!=='none');s.style.display=vis?'':'none'})});}
  // los más pedidos (productos con etiqueta)
  try{const top=[];M.forEach(c=>c[3].forEach(x=>{if(x[3])top.push(x[0])}));
-  if(top.length&&chipsEl){const w=document.createElement('section');w.id='nyc-top';w.innerHTML='<h2>Los más pedidos</h2><div>'+top.map(n=>`<button data-nyc="${n}">${n}</button>`).join('')+'</div>';chipsEl.insertAdjacentElement('beforebegin',w);
+  if(top.length&&chipsEl){const w=document.createElement('section');w.id='nyc-top';w.innerHTML='<h2>Los más pedidos</h2><div>'+top.map(n=>`<button data-nyc="${n}">${n}</button>`).join('')+'</div>';(chipsEl.closest('nav')||chipsEl).insertAdjacentElement('beforebegin',w);
    w.addEventListener('click',e=>{const t=e.target.closest('[data-nyc]');if(!t)return;const it=[...document.querySelectorAll('#list .item')].find(i=>i.querySelector('h3')?.firstChild?.textContent.trim()===t.dataset.nyc);if(it){it.scrollIntoView({behavior:'smooth',block:'center'});it.classList.add('nyc-flash');setTimeout(()=>it.classList.remove('nyc-flash'),1400)}})}}catch(e){}
  // rebote del carrito al agregar
  document.addEventListener('click',e=>{if(e.target.closest('[data-a]')){const c=$('#cartbtn');if(c){c.classList.remove('nyc-pop');void c.offsetWidth;c.classList.add('nyc-pop')}}},true);
