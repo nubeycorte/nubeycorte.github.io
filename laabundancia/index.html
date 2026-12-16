@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Abundancia · Pedí online</title>
-<meta name="description" content="Café, resto, bar y pizza a la piedra. Armá tu pedido y mandalo por WhatsApp.">
+<meta name="description" content="Café · Resto · Bar — Sabor y buen momento. Armá tu pedido y mandalo por WhatsApp.">
 <meta property="og:title" content="La Abundancia · Pedí online">
-<meta property="og:description" content="Café, resto, bar y pizza a la piedra · Rivadavia y Sarmiento · San Agustín de Valle Fértil">
+<meta property="og:description" content="Café · Resto · Bar — Sabor y buen momento · Rivadavia y Sarmiento · Villa San Agustín">
 <meta property="og:image" content="img/portada.jpg">
 <link rel="icon" href="img/perfil.jpg">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#120c1c">
+<meta name="theme-color" content="#120f2b">
 <link rel="apple-touch-icon" href="img/icon192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#120c1c;--card:#171717;--line:#2a2a2a;--ink:#fafafa;--mut:#a3a3a3;--y:#ff3d8b;--r:#e0262b;--wa:#22a652}
+:root{--bg:#120f2b;--card:#171717;--line:#2a2a2a;--ink:#fafafa;--mut:#a3a3a3;--y:#ff2e7e;--r:#e0262b;--wa:#22a652}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:92px;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -24,7 +24,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .d1{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase}
 
 .hero{position:relative;min-height:340px;display:flex;align-items:flex-end;background:#000 url(img/portada.jpg) center/cover}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 45%,#120c1c 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 45%,#120f2b 100%)}
 .hero .wrap{position:relative;width:100%;padding-bottom:20px}
 .id{display:flex;align-items:center;gap:14px}
 .id img{width:76px;height:76px;border-radius:50%;border:3px solid var(--y);background:#000}
@@ -91,8 +91,8 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid #444}
 </head>
 <body><a href="https://nubeycorte.github.io/" style="display:block;background:#5ec8ff;color:#06121b;text-align:center;font:600 12.5px/1.3 Inter,system-ui,sans-serif;padding:7px 10px;text-decoration:none">Muestra gratis de <b>Nube y Corte</b> · ¿Querés la tuya? Tocá acá</a>
 <header class="hero"><div class="wrap">
-  <div class="id"><img src="img/perfil.jpg" alt="La Abundancia"><div><h1 class="d1">La <span>Abundancia</span></h1><p>Café, resto, bar y pizza a la piedra</p></div></div>
-  <div class="facts"><span><b>Pizza a la piedra</b></span><span>Abierto las <b>24 horas</b></span><span>Pedidos por <b>WhatsApp</b></span></div>
+  <div class="id"><img src="img/perfil.jpg" alt="La Abundancia"><div><h1 class="d1">La <span>Abundancia</span></h1><p>Café · Resto · Bar — Sabor y buen momento</p></div></div>
+  <div class="facts"><span>Abierto las <b>24 horas</b></span><span><b>Pizza a la piedra</b></span><span>Pedidos por <b>WhatsApp</b></span></div>
 </div></header>
 
 <nav><div class="wrap" id="chips"></div></nav>
@@ -100,14 +100,14 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid #444}
   <div id="list"></div>
   <div class="how">
     <div><b>1</b>Elegí lo que querés y tocá «Agregar».</div>
-    <div><b>2</b>Poné tu nombre y cómo pagás.</div>
+    <div><b>2</b>Poné tu dirección y cómo pagás.</div>
     <div><b>3</b>Se abre WhatsApp con tu pedido listo para enviar.</div>
   </div>
 </main>
 
 <footer><div class="wrap">
   <b style="color:var(--ink)">La Abundancia</b><br>
-  Rivadavia y Sarmiento · San Agustín de Valle Fértil<br>
+  Rivadavia y Sarmiento · Villa San Agustín<br>
   WhatsApp <a href="https://wa.me/5492644112545">264 411-2545</a>
   <div class="cred">Sitio por <a href="https://instagram.com/nubeycorte">Nube y Corte</a></div>
 </div></footer>
@@ -130,10 +130,12 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid #444}
 const WA='5492644112545';
 // [nombre, descripción, precio (0 = se confirma por WhatsApp; [[tamaño,precio],...] = varios tamaños), etiqueta]
 const M=[
- ["Pizzas", "A la piedra", "pizzas.jpg", [["Pizza especial", "Jamón, huevo y morrón.", 0, "A la piedra"], ["Fugazzeta", "Con cebolla.", 0, ""]]],
- ["Sándwiches y empanadas", "", "sandwiches.jpg", [["Sándwich", "Consultá las variedades.", 0, ""], ["Empanadas", "Consultá los gustos.", 0, ""]]],
- ["Milanesas", "", "milanesa.jpg", [["Milanesa con ensalada", "Con tomate, lechuga y cebolla.", 0, ""], ["Milanesa napolitana con papas", "Para compartir.", 0, ""]]],
- ["Cafetería", "", "cafe.jpg", [["Café", "Con soda y jugo.", 0, ""]]],
+ ["Pizzas a la piedra", "Las que más elogian en Google", "", [["Pizza a la piedra", "Consultá los gustos.", 0, "Recomendada"]]],
+ ["Sándwiches y hamburguesas", "", "sandwich.jpg", [["Sándwich", "Pan francés, carne, lechuga y tomate.", 0, ""], ["Hamburguesa gigante", "La que recomiendan en las reseñas.", 0, "La más grande"]]],
+ ["Empanadas", "", "empanadas.jpg", [["Empanada", "Al horno.", 0, ""]]],
+ ["Platos", "Porciones abundantes", "milanesa.jpg", [["Milanesa con ensalada", "Lechuga, tomate y cebolla.", 0, ""], ["Milanesa napolitana con papas", "Jamón, queso y papas.", 0, ""], ["Asado con ensalada", "", 0, ""]]],
+ ["Cafetería", "", "cafe.jpg", [["Café", "", 0, ""], ["Desayuno", "Café, jugo y algo dulce.", 0, ""]]],
+ ["Bebidas", "", "", [["Cerveza", "Schneider, Imperial y más.", 0, ""], ["Gaseosa", "", 0, ""]]],
 ];
 const $=s=>document.querySelector(s);
 const fmt=n=>{n=Math.round(n*100)/100;return '$'+n.toLocaleString('es-AR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
