@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yuli Comidas · Pedí online</title>
-<meta name="description" content="Comidas tradicionales, sabores como en casa. Armá tu pedido y mandalo por WhatsApp.">
-<meta property="og:title" content="Yuli Comidas · Pedí online">
-<meta property="og:description" content="Comidas tradicionales, sabores como en casa · Tucumán · San Agustín de Valle Fértil">
+<title>Yuli Comidas Tradicionales · Pedí online</title>
+<meta name="description" content="Comida casera que se comparte en familia. Armá tu pedido y mandalo por WhatsApp.">
+<meta property="og:title" content="Yuli Comidas Tradicionales · Pedí online">
+<meta property="og:description" content="Comida casera que se comparte en familia · Villa San Agustín · Valle Fértil">
 <meta property="og:image" content="img/portada.jpg">
 <link rel="icon" href="img/perfil.jpg">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#150f08">
+<meta name="theme-color" content="#1a0f08">
 <link rel="apple-touch-icon" href="img/icon192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#150f08;--card:#171717;--line:#2a2a2a;--ink:#fafafa;--mut:#a3a3a3;--y:#ffb02e;--r:#e0262b;--wa:#22a652}
+:root{--bg:#1a0f08;--card:#171717;--line:#2a2a2a;--ink:#fafafa;--mut:#a3a3a3;--y:#ffb000;--r:#e0262b;--wa:#22a652}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:92px;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -24,7 +24,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .d1{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase}
 
 .hero{position:relative;min-height:340px;display:flex;align-items:flex-end;background:#000 url(img/portada.jpg) center/cover}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 45%,#150f08 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.55) 45%,#1a0f08 100%)}
 .hero .wrap{position:relative;width:100%;padding-bottom:20px}
 .id{display:flex;align-items:center;gap:14px}
 .id img{width:76px;height:76px;border-radius:50%;border:3px solid var(--y);background:#000}
@@ -91,8 +91,8 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid #444}
 </head>
 <body><a href="https://nubeycorte.github.io/" style="display:block;background:#5ec8ff;color:#06121b;text-align:center;font:600 12.5px/1.3 Inter,system-ui,sans-serif;padding:7px 10px;text-decoration:none">Muestra gratis de <b>Nube y Corte</b> · ¿Querés la tuya? Tocá acá</a>
 <header class="hero"><div class="wrap">
-  <div class="id"><img src="img/perfil.jpg" alt="Yuli Comidas"><div><h1 class="d1">Yuli <span>Comidas</span></h1><p>Comidas tradicionales, sabores como en casa</p></div></div>
-  <div class="facts"><span><b>Comida casera</b></span><span><b>Empanadas</b></span><span>Pedidos por <b>WhatsApp</b></span></div>
+  <div class="id"><img src="img/perfil.jpg" alt="Yuli Comidas Tradicionales"><div><h1 class="d1">Yuli <span>Comidas Tradicionales</span></h1><p>Comida casera que se comparte en familia</p></div></div>
+  <div class="facts"><span><b>4,1</b> con 438 opiniones</span><span>Abierto hasta la <b>1 a.m.</b></span><span>Pedidos por <b>WhatsApp</b></span></div>
 </div></header>
 
 <nav><div class="wrap" id="chips"></div></nav>
@@ -100,14 +100,14 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid #444}
   <div id="list"></div>
   <div class="how">
     <div><b>1</b>Elegí lo que querés y tocá «Agregar».</div>
-    <div><b>2</b>Poné tu nombre y cómo pagás.</div>
+    <div><b>2</b>Poné tu dirección y cómo pagás.</div>
     <div><b>3</b>Se abre WhatsApp con tu pedido listo para enviar.</div>
   </div>
 </main>
 
 <footer><div class="wrap">
-  <b style="color:var(--ink)">Yuli Comidas</b><br>
-  Tucumán · San Agustín de Valle Fértil<br>
+  <b style="color:var(--ink)">Yuli Comidas Tradicionales</b><br>
+  Villa San Agustín · Valle Fértil<br>
   WhatsApp <a href="https://wa.me/5492644445562">264 444-5562</a>
   <div class="cred">Sitio por <a href="https://instagram.com/nubeycorte">Nube y Corte</a></div>
 </div></footer>
@@ -130,11 +130,12 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid #444}
 const WA='5492644445562';
 // [nombre, descripción, precio (0 = se confirma por WhatsApp; [[tamaño,precio],...] = varios tamaños), etiqueta]
 const M=[
- ["De la casa", "Los tradicionales", "", [["Chivito a la cerveza", "", 0, "De la casa"], ["Empanadas", "Consultá los gustos.", 0, ""]]],
- ["Parrilla", "", "parrilla.jpg", [["Parrillada con fritas", "Carne, chorizo y morcilla.", 0, ""]]],
- ["Sándwiches", "", "sandwich.jpg", [["Sándwich de milanesa XL con fritas", "", 0, ""], ["Sándwich completo", "Con jamón, queso y huevo.", 0, ""]]],
- ["Platos", "", "pastas.jpg", [["Canelones con salsa", "", 0, ""], ["Milanesa a la napolitana con ensalada", "", 0, ""]]],
- ["Pizzas", "", "", [["Medio metro de pizza con fritas", "Para compartir en familia.", 0, "Promo"]]],
+ ["Empanadas", "Masa casera, las más nombradas en Google", "empanadas.jpg", [["Empanada", "Masa casera, al horno.", 0, "La más pedida"]]],
+ ["Chivito", "", "", [["Chivito a la cerveza", "", 0, "De la casa"], ["Chivito a la parrilla", "Porción abundante.", 0, ""]]],
+ ["Parrilla y platos", "", "parrilla.jpg", [["Parrillada con fritas", "", 0, ""], ["Asado al horno con papas y ensalada", "", 0, ""], ["Pollo con fritas", "", 0, ""]]],
+ ["Sándwiches", "", "lomito.jpg", [["Lomito completo", "Con huevo, jamón, queso, lechuga y tomate.", 0, ""], ["Sándwich de milanesa XL + fritas", "", 0, ""]]],
+ ["Pizzas", "", "", [["Medio metro de pizza + fritas", "Para compartir.", 0, "Promo"]]],
+ ["Pastas", "Caseras", "pastas.jpg", [["Canelones con salsa", "Con queso rallado.", 0, ""]]],
 ];
 const $=s=>document.querySelector(s);
 const fmt=n=>{n=Math.round(n*100)/100;return '$'+n.toLocaleString('es-AR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};

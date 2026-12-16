@@ -1,1 +1,1 @@
-{"name": "Yuli Comidas", "short_name": "Yuli", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#150f08", "theme_color": "#150f08", "icons": [{"src": "img/perfil.jpg", "sizes": "192x192", "type": "image/jpeg"}]}
+{"name": "Yuli Comidas Tradicionales", "short_name": "Yuli", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#1a0f08", "theme_color": "#1a0f08", "icons": [{"src": "img/perfil.jpg", "sizes": "192x192", "type": "image/jpeg"}]}
