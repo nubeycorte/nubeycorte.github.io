@@ -194,30 +194,90 @@ chips();render();
 .nyc-flash{outline:2px solid var(--y);outline-offset:4px;border-radius:12px;transition:outline-color 1s}
 #nyc-prev{margin:10px 0;padding:12px;border-radius:12px;background:#0b141a;color:#e9edef;font:14px/1.45 system-ui,sans-serif;white-space:pre-wrap;border-left:4px solid #25d366;max-height:180px;overflow:auto}
 #nyc-prev b{display:block;color:#25d366;font-size:12px;margin-bottom:4px}
+#nyc-open{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 12px;border-radius:999px;font:600 12.5px Inter,system-ui,sans-serif;background:rgba(0,0,0,.55);border:1px solid #444;color:#eee;animation:nyc-up .7s ease-out .4s both}
+#nyc-open i{width:9px;height:9px;border-radius:50%;background:#888;flex:0 0 auto}
+#nyc-open.on i{background:#25d366;box-shadow:0 0 0 0 #25d366;animation:nyc-ping 1.8s infinite}
+#nyc-open.off i{background:#e0262b}
+@keyframes nyc-ping{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+nav .chip{transition:background .2s,color .2s}
+.nyc-qb{display:inline-flex;gap:4px;margin-left:8px;flex:0 0 auto}
+.nyc-qb button{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);color:var(--y);font-weight:800;line-height:1}
+#nyc-vacio{display:none;color:var(--mut);font-size:14px;line-height:1.5;margin-top:10px}
 @media(min-width:900px){
- #list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;max-width:1100px;margin:0 auto}
- #list section{break-inside:avoid}
+ body{padding-right:390px;padding-bottom:30px}
+ .bar{display:none}
+ .sheet{display:flex!important;position:fixed;inset:0 0 0 auto;width:390px;background:none;z-index:6;align-items:stretch;pointer-events:none}
+ .sheet .box{pointer-events:auto;max-width:none;width:100%;height:100%;max-height:none;border-radius:0;border-top:0;border-left:3px solid var(--y);padding-top:24px}
+ #close{display:none}
+ #nyc-vacio{display:block}
+ body.nyc-vacio .box>:not(h3):not(#nyc-vacio){display:none}
+ #nyc-prev{max-height:260px}
  .wrap{max-width:1100px}
+}
+@media(min-width:1200px){
+ #list{column-count:2;column-gap:32px}
+ #list .head{break-after:avoid}
+ #list .item,#list .ban{break-inside:avoid}
 }
 </style>
 <script>
 (function(){
  const $=s=>document.querySelector(s);
- // buscador
+ const DESK=()=>matchMedia('(min-width:900px)').matches;
+ // ---- horario: "Abierto ahora / Abre a las X" (solo si el JSON trae horario) ----
+ const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+ const mins=t=>{const [h,m]=t.split(':').map(Number);return h*60+(m||0)};
+ const rango=(H,d)=>H.porDia?(H.porDia[d]||null):((H.dias||[0,1,2,3,4,5,6]).includes(d)?[H.abre,H.cierra]:null);
+ function estado(H,d,m){
+  const hoy=rango(H,d),ayer=rango(H,(d+6)%7);
+  if(ayer&&mins(ayer[1])<=mins(ayer[0])&&m<mins(ayer[1]))return{abierto:true,txt:'Abierto ahora · hasta las '+ayer[1]};
+  if(hoy){const a=mins(hoy[0]),c=mins(hoy[1]);
+   if(c<=a?m>=a:(m>=a&&m<c))return{abierto:true,txt:'Abierto ahora · hasta las '+hoy[1]};
+   if(m<a)return{abierto:false,txt:'Cerrado · abre hoy a las '+hoy[0]}}
+  for(let k=1;k<=7;k++){const r=rango(H,(d+k)%7);if(r)return{abierto:false,txt:'Cerrado · abre '+(k===1?'mañana':'el '+DIAS[(d+k)%7])+' a las '+r[0]}}
+  return null};
+ window.nycEstado=estado;
+ function ahora(){const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Argentina/San_Juan',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+  return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m:(+p.hour%24)*60+ +p.minute}}
+ try{if(typeof HORARIO!=='undefined'&&HORARIO){const f=$('.facts');if(f){const el=document.createElement('div');el.id='nyc-open';f.insertAdjacentElement('afterend',el);
+   const upd=()=>{const n=ahora(),e=estado(HORARIO,n.d,n.m);if(!e){el.remove();return}el.className=e.abierto?'on':'off';el.innerHTML='<i></i>'+e.txt};upd();setInterval(upd,60000)}}}catch(e){}
+ // ---- buscador ----
  const chipsEl=$('#chips'); if(chipsEl){const b=document.createElement('input');b.id='nyc-buscar';b.type='search';b.placeholder='Buscar en el menú…';chipsEl.insertAdjacentElement('afterend',b);
   b.addEventListener('input',()=>{const q=b.value.trim().toLowerCase();document.querySelectorAll('#list .item').forEach(it=>{it.style.display=!q||it.innerText.toLowerCase().includes(q)?'':'none'});document.querySelectorAll('#list section').forEach(s=>{const vis=[...s.querySelectorAll('.item')].some(i=>i.style.display!=='none');s.style.display=vis?'':'none'})});}
- // los más pedidos (productos con etiqueta)
+ // ---- los más pedidos (productos con etiqueta) ----
  try{const top=[];M.forEach(c=>c[3].forEach(x=>{if(x[3])top.push(x[0])}));
-  if(top.length&&chipsEl){const w=document.createElement('section');w.id='nyc-top';w.innerHTML='<h2>Los más pedidos</h2><div>'+top.map(n=>`<button data-nyc="${n}">${n}</button>`).join('')+'</div>';(chipsEl.closest('nav')||chipsEl).insertAdjacentElement('beforebegin',w);
+  if(top.length&&chipsEl){const w=document.createElement('section');w.id='nyc-top';w.innerHTML='<h2>'+(typeof TOP_T!=='undefined'?TOP_T:'Los más pedidos')+'</h2><div>'+top.map(n=>`<button data-nyc="${n}">${n}</button>`).join('')+'</div>';(chipsEl.closest('nav')||chipsEl).insertAdjacentElement('beforebegin',w);
    w.addEventListener('click',e=>{const t=e.target.closest('[data-nyc]');if(!t)return;const it=[...document.querySelectorAll('#list .item')].find(i=>i.querySelector('h3')?.firstChild?.textContent.trim()===t.dataset.nyc);if(it){it.scrollIntoView({behavior:'smooth',block:'center'});it.classList.add('nyc-flash');setTimeout(()=>it.classList.remove('nyc-flash'),1400)}})}}catch(e){}
- // rebote del carrito al agregar
+ // ---- la barra de categorías marca la sección visible al hacer scroll ----
+ let tick=false;
+ function spy(){tick=false;if(typeof cat==='undefined'||cat!=='Todo')return;const nav=$('nav');if(!nav)return;
+  const line=nav.offsetHeight+30;let cur='Todo';
+  document.querySelectorAll('#list section').forEach(s=>{if(s.getBoundingClientRect().top<=line)cur=s.id.slice(2)});
+  const chips=[...document.querySelectorAll('#chips .chip')];let on=null;
+  chips.forEach(c=>{const v=c.dataset.c===cur;c.classList.toggle('on',v);if(v)on=c});
+  if(on&&chipsEl){const r=on.getBoundingClientRect(),w=chipsEl.getBoundingClientRect();if(r.left<w.left+10||r.right>w.right-10)chipsEl.scrollTo({left:on.offsetLeft-w.width/2+on.offsetWidth/2,behavior:'smooth'})}}
+ addEventListener('scroll',()=>{if(!tick){tick=true;setTimeout(spy,50)}},{passive:true});
+ // ---- rebote del carrito al agregar ----
  document.addEventListener('click',e=>{if(e.target.closest('[data-a]')){const c=$('#cartbtn');if(c){c.classList.remove('nyc-pop');void c.offsetWidth;c.classList.add('nyc-pop')}}},true);
- // vista previa del mensaje de WhatsApp (mismo formato que el botón Enviar)
- const prev=()=>{const s=$('#send');if(!s||typeof cart==='undefined')return;const it=all.filter(x=>cart[x.n]);let p=$('#nyc-prev');
-  if(!it.length){if(p)p.remove();return}const nom=($('.id h1')?.firstChild?.textContent||'').trim();
-  const txt='Hola '+nom+'! Quiero pedir:\n\n'+it.map(x=>`• ${cart[x.n]} x ${x.n}${x.p?' — '+fmt(x.p*cart[x.n]):''}`).join('\n');
-  if(!p){p=document.createElement('div');p.id='nyc-prev';s.insertAdjacentElement('beforebegin',p)}p.innerHTML='<b>Así te llega el pedido al WhatsApp</b>';p.append(txt)};
+ // ---- vista previa del mensaje de WhatsApp: MISMO texto que arma el botón Enviar ----
+ function mensaje(){const it=all.filter(x=>cart[x.n]);const nom=($('.id h1')?.firstChild?.textContent||'').trim();
+  let t='Hola Yuli! Quiero pedir:\n\n'+it.map(x=>`• ${cart[x.n]} x ${x.n}${x.p?' — '+fmt(x.p*cart[x.n]):''}`).join('\n');
+  if(sum())t+=`\n\nTotal: ${fmt(sum())}${pend()?' (más lo que falta confirmar)':''}`;t+=`\nPago: ${pago}`;
+  const n=$('#nom').value.trim(),d=$('#dir').value.trim(),o=$('#obs').value.trim();if(n)t+=`\nNombre: ${n}`;if(d)t+=`\nDirección: ${d}`;if(o)t+=`\nAclaraciones: ${o}`;return t}
+ window.nycMensaje=mensaje;
+ const vac=document.createElement('p');vac.id='nyc-vacio';vac.textContent='Todavía no agregaste nada. Tocá «Agregar» en cualquier producto y tu pedido aparece acá.';const bx=$('#sheet .box');if(bx)bx.appendChild(vac);
+ function prev(){const s=$('#send');if(!s||typeof cart==='undefined')return;const n=Object.keys(cart).length;document.body.classList.toggle('nyc-vacio',!n);let p=$('#nyc-prev');
+  if(!n){if(p)p.remove();return}
+  // botones − + en cada línea del pedido
+  const it=all.filter(x=>cart[x.n]);document.querySelectorAll('#lines .line').forEach((ln,i)=>{if(ln.querySelector('.nyc-qb')||!it[i])return;const q=document.createElement('span');q.className='nyc-qb';
+   [['m','−'],['a','+']].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('data-'+k,it[i].n);q.appendChild(b)});ln.firstElementChild.after(q)});
+  if(!p){p=document.createElement('div');p.id='nyc-prev';s.insertAdjacentElement('beforebegin',p)}
+  const txt=mensaje();if(p.dataset.t!==txt){p.dataset.t=txt;p.innerHTML='<b>Así te llega el pedido al WhatsApp</b>';p.append(txt)}}
  new MutationObserver(prev).observe(document.getElementById('lines')||document.body,{childList:true,subtree:true});
+ // ---- compu: el carrito queda fijo a la derecha ----
+ document.addEventListener('click',()=>{if(DESK()){if(typeof cart!=='undefined'&&Object.keys(cart).length)sheet();else document.getElementById('sheet').classList.remove('on');prev()}else prev()});
+ ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest('#sheet'))prev()}));
+ prev();
 })();
 </script>
 
