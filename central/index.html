@@ -253,12 +253,12 @@ nav .chip{transition:background .2s,color .2s}
   const chips=[...document.querySelectorAll('#chips .chip')];let on=null;
   chips.forEach(c=>{const v=c.dataset.c===cur;c.classList.toggle('on',v);if(v)on=c});
   if(on&&chipsEl){const r=on.getBoundingClientRect(),w=chipsEl.getBoundingClientRect();if(r.left<w.left+10||r.right>w.right-10)chipsEl.scrollTo({left:on.offsetLeft-w.width/2+on.offsetWidth/2,behavior:'smooth'})}}
- addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});
+ addEventListener('scroll',()=>{if(!tick){tick=true;setTimeout(spy,50)}},{passive:true});
  // ---- rebote del carrito al agregar ----
  document.addEventListener('click',e=>{if(e.target.closest('[data-a]')){const c=$('#cartbtn');if(c){c.classList.remove('nyc-pop');void c.offsetWidth;c.classList.add('nyc-pop')}}},true);
  // ---- vista previa del mensaje de WhatsApp: MISMO texto que arma el botón Enviar ----
  function mensaje(){const it=all.filter(x=>cart[x.n]);const nom=($('.id h1')?.firstChild?.textContent||'').trim();
-  let t='Hola '+nom+'! Quiero pedir:\n\n'+it.map(x=>`• ${cart[x.n]} x ${x.n}${x.p?' — '+fmt(x.p*cart[x.n]):''}`).join('\n');
+  let t='Hola Central! Quiero pedir:\n\n'+it.map(x=>`• ${cart[x.n]} x ${x.n}${x.p?' — '+fmt(x.p*cart[x.n]):''}`).join('\n');
   if(sum())t+=`\n\nTotal: ${fmt(sum())}${pend()?' (más lo que falta confirmar)':''}`;t+=`\nPago: ${pago}`;
   const n=$('#nom').value.trim(),d=$('#dir').value.trim(),o=$('#obs').value.trim();if(n)t+=`\nNombre: ${n}`;if(d)t+=`\nDirección: ${d}`;if(o)t+=`\nAclaraciones: ${o}`;return t}
  window.nycMensaje=mensaje;
