@@ -88,12 +88,14 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid #444}
 .cred{margin-top:14px;font-size:11px;color:#666}
 .cred a{color:#888;border:0}
 </style>
+<style>.nyc-franja{height:20px;background:conic-gradient(#ffc400 25%,#c8161d 0 50%,#ffc400 0 75%,#c8161d 0) 0 0/20px 20px}</style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
   <div class="id"><img src="img/perfil.jpg" alt="Hamburguesas La Plata"><div><h1 class="d1">Hamburguesas <span>La Plata</span></h1><p>Todo para tu evento o juntada al mejor precio</p></div></div>
   <div class="facts"><span>Hamburguesas y panchos <b>por cantidad</b></span><span><b>15% off</b> en efectivo los miércoles</span><span><b>Retiro</b> en el local</span></div>
 </div></header>
+<div class="nyc-franja"></div>
 
 <nav><div class="wrap" id="chips"></div></nav>
 <main class="wrap">
@@ -105,6 +107,7 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid #444}
   </div>
 </main>
 
+<div class="nyc-franja" style="margin-top:28px"></div>
 <footer><div class="wrap">
   <b style="color:var(--ink)">Hamburguesas La Plata</b><br>
   Progreso 495 Este · Rawson, San Juan<br>
@@ -131,10 +134,10 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid #444}
 const WA='5492645760131';
 // [nombre, descripción, precio (0 = se confirma por WhatsApp; [[tamaño,precio],...] = varios tamaños), etiqueta]
 const M=[
- ["Promos semanales", "Cambian cada semana · para tu evento o juntada", "combos.jpg", [["30 hamburguesas con pan x65 g", "Ideal para cumples y juntadas.", 32000, "Promo"], ["20 hamburguesas con pan x110 g", "Medallón grande.", 24500, "Promo"], ["40 maxi hamburguesas con pan", "", 45000, "Promo"], ["30 panchos con pan", "", 20500, "Promo"], ["36 súper panchos con pan", "", 30500, "Promo"], ["60 súper panchos salchicha larga con pan", "", 47000, "Promo"], ["Combo snacks", "Papas 420 g, chizitos 300 g y palitos 400 g.", 13900, "Promo"]]],
+ ["Promos semanales", "Cambian cada semana · para tu evento o juntada", "bandeja.jpg", [["30 hamburguesas con pan x65 g", "Ideal para cumples y juntadas.", 32000, ""], ["20 hamburguesas con pan x110 g", "Medallón grande.", 24500, ""], ["40 maxi hamburguesas con pan", "", 45000, ""], ["30 panchos con pan", "", 20500, ""], ["36 súper panchos con pan", "", 30500, ""], ["60 súper panchos salchicha larga con pan", "", 47000, ""], ["Combo snacks", "Papas 420 g, chizitos 300 g y palitos 400 g.", 13900, ""]]],
  ["Bebidas", "Jugos y juguitos para congelar", "", [["18 jugos Pepito 160 ml", "", 7400, ""], ["96 juguitos Minyo 45 cc", "Para congelar.", 11700, ""], ["72 juguitos Minyo 60 cc", "Para congelar.", 11000, ""], ["30 juguitos Minyo 110 cc", "Para congelar.", 9100, ""], ["24 juguitos Minyo 45 cc", "Para congelar.", 3500, ""], ["24 juguitos Minyo 60 cc", "Para congelar.", 4000, ""]]],
  ["Aderezos", "", "", [["Mayonesa 250 ml", "", 2300, ""], ["Mostaza 250 ml", "", 2300, ""], ["Ketchup 250 ml", "", 2500, ""], ["Aderezo saborizado 500 ml", "Parmesano y otros sabores: decinos cuál en Aclaraciones.", 5000, ""]]],
- ["Para armar tu pedido", "Consultá cantidades y otros productos", "hamburguesas.jpg", [["Pack de carne blanca", "", 0, ""], ["Hamburguesas", "Otras cantidades.", 0, ""], ["Panchos", "Otras cantidades.", 0, ""]]],
+ ["Para armar tu pedido", "Consultá cantidades y otros productos", "", [["Pack de carne blanca", "", 0, ""], ["Hamburguesas", "Otras cantidades.", 0, ""], ["Panchos", "Otras cantidades.", 0, ""]]],
 ];
 const $=s=>document.querySelector(s);
 const fmt=n=>{n=Math.round(n*100)/100;return '$'+n.toLocaleString('es-AR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
@@ -165,7 +168,6 @@ $('#send').onclick=()=>{const it=all.filter(x=>cart[x.n]);let t='Hola Hamburgues
  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank')};
 chips();render();
 </script>
-<script>const TOP_T="Promos de la semana";</script>
 <!-- CAPA PRO Nube y Corte (16/12): se inyecta con nueva-muestra.py --pro. No toca la lógica del pedido. -->
 <style>
 @keyframes nyc-zoom{from{transform:scale(1.12);filter:brightness(.6)}to{transform:scale(1);filter:none}}
