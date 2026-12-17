@@ -137,7 +137,7 @@ const M=[
  ["Promos semanales", "Cambian cada semana · para tu evento o juntada", "bandeja.jpg", [["30 hamburguesas con pan x65 g", "Ideal para cumples y juntadas.", 32000, ""], ["20 hamburguesas con pan x110 g", "Medallón grande.", 24500, ""], ["40 maxi hamburguesas con pan", "", 45000, ""], ["30 panchos con pan", "", 20500, ""], ["36 súper panchos con pan", "", 30500, ""], ["60 súper panchos salchicha larga con pan", "", 47000, ""], ["Combo snacks", "Papas 420 g, chizitos 300 g y palitos 400 g.", 13900, ""]]],
  ["Bebidas", "Jugos y juguitos para congelar", "", [["18 jugos Pepito 160 ml", "", 7400, ""], ["96 juguitos Minyo 45 cc", "Para congelar.", 11700, ""], ["72 juguitos Minyo 60 cc", "Para congelar.", 11000, ""], ["30 juguitos Minyo 110 cc", "Para congelar.", 9100, ""], ["24 juguitos Minyo 45 cc", "Para congelar.", 3500, ""], ["24 juguitos Minyo 60 cc", "Para congelar.", 4000, ""]]],
  ["Aderezos", "", "", [["Mayonesa 250 ml", "", 2300, ""], ["Mostaza 250 ml", "", 2300, ""], ["Ketchup 250 ml", "", 2500, ""], ["Aderezo saborizado 500 ml", "Parmesano y otros sabores: decinos cuál en Aclaraciones.", 5000, ""]]],
- ["Para armar tu pedido", "Consultá cantidades y otros productos", "", [["Pack de carne blanca", "", 0, ""], ["Hamburguesas", "Otras cantidades.", 0, ""], ["Panchos", "Otras cantidades.", 0, ""]]],
+ ["Para armar tu pedido", "Consultá cantidades y otros productos", "", [["Hamburguesas", "Otras cantidades.", 0, ""], ["Panchos", "Otras cantidades.", 0, ""]]],
 ];
 const $=s=>document.querySelector(s);
 const fmt=n=>{n=Math.round(n*100)/100;return '$'+n.toLocaleString('es-AR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
@@ -258,7 +258,7 @@ nav .chip{transition:background .2s,color .2s}
   const chips=[...document.querySelectorAll('#chips .chip')];let on=null;
   chips.forEach(c=>{const v=c.dataset.c===cur;c.classList.toggle('on',v);if(v)on=c});
   if(on&&chipsEl){const r=on.getBoundingClientRect(),w=chipsEl.getBoundingClientRect();if(r.left<w.left+10||r.right>w.right-10)chipsEl.scrollTo({left:on.offsetLeft-w.width/2+on.offsetWidth/2,behavior:'smooth'})}}
- addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});
+ addEventListener('scroll',()=>{if(!tick){tick=true;setTimeout(spy,50)}},{passive:true});
  // ---- rebote del carrito al agregar ----
  document.addEventListener('click',e=>{if(e.target.closest('[data-a]')){const c=$('#cartbtn');if(c){c.classList.remove('nyc-pop');void c.offsetWidth;c.classList.add('nyc-pop')}}},true);
  // ---- vista previa del mensaje de WhatsApp: MISMO texto que arma el botón Enviar ----
