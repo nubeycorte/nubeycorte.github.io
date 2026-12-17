@@ -243,12 +243,12 @@ nav .chip{transition:background .2s,color .2s}
   b.addEventListener('input',()=>{const q=b.value.trim().toLowerCase();document.querySelectorAll('#list .item').forEach(it=>{it.style.display=!q||it.innerText.toLowerCase().includes(q)?'':'none'});document.querySelectorAll('#list section').forEach(s=>{const vis=[...s.querySelectorAll('.item')].some(i=>i.style.display!=='none');s.style.display=vis?'':'none'})});}
  // ---- los más pedidos (productos con etiqueta) ----
  try{const top=[];M.forEach(c=>c[3].forEach(x=>{if(x[3])top.push(x[0])}));
-  if(top.length&&chipsEl){const w=document.createElement('section');w.id='nyc-top';w.innerHTML='<h2>Los más pedidos</h2><div>'+top.map(n=>`<button data-nyc="${n}">${n}</button>`).join('')+'</div>';(chipsEl.closest('nav')||chipsEl).insertAdjacentElement('beforebegin',w);
+  if(top.length&&chipsEl){const w=document.createElement('section');w.id='nyc-top';w.innerHTML='<h2>'+(typeof TOP_T!=='undefined'?TOP_T:'Los más pedidos')+'</h2><div>'+top.map(n=>`<button data-nyc="${n}">${n}</button>`).join('')+'</div>';(chipsEl.closest('nav')||chipsEl).insertAdjacentElement('beforebegin',w);
    w.addEventListener('click',e=>{const t=e.target.closest('[data-nyc]');if(!t)return;const it=[...document.querySelectorAll('#list .item')].find(i=>i.querySelector('h3')?.firstChild?.textContent.trim()===t.dataset.nyc);if(it){it.scrollIntoView({behavior:'smooth',block:'center'});it.classList.add('nyc-flash');setTimeout(()=>it.classList.remove('nyc-flash'),1400)}})}}catch(e){}
  // ---- la barra de categorías marca la sección visible al hacer scroll ----
  let tick=false;
  function spy(){tick=false;if(typeof cat==='undefined'||cat!=='Todo')return;const nav=$('nav');if(!nav)return;
-  const line=nav.getBoundingClientRect().bottom+30;let cur='Todo';
+  const line=nav.offsetHeight+30;let cur='Todo';
   document.querySelectorAll('#list section').forEach(s=>{if(s.getBoundingClientRect().top<=line)cur=s.id.slice(2)});
   const chips=[...document.querySelectorAll('#chips .chip')];let on=null;
   chips.forEach(c=>{const v=c.dataset.c===cur;c.classList.toggle('on',v);if(v)on=c});
