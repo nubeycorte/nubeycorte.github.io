@@ -85,6 +85,15 @@
     details { margin-top: 15px; font-size: .84rem; }
     details summary { cursor: pointer; font-weight: 700; }
     #copy-status { color: var(--green); font-weight: 650; margin-top: 5px; font-size: .85rem; }
+    .hl { color: #c9781a; }
+    .try { margin-top: 16px; border: 0; background: var(--orange); color: var(--navy); font-weight: 800; padding: 13px 18px; border-radius: 8px; font-size: 1.02rem; box-shadow: 0 3px 0 #d9952f; }
+    .try:active { transform: translateY(2px); box-shadow: 0 1px 0 #d9952f; }
+    .flash { animation: flash 1.4s ease; }
+    @keyframes flash { 0% { box-shadow: 0 0 0 0 rgba(246,182,88,.9); } 40% { box-shadow: 0 0 0 8px rgba(246,182,88,.55); } 100% { box-shadow: 0 0 0 0 rgba(246,182,88,0); } }
+    .cta { background: var(--navy); color: #fff; border-radius: 10px; padding: 24px 20px; text-align: center; margin-bottom: 22px; }
+    .cta h2 { font-size: 1.35rem; letter-spacing: -.02em; }
+    .cta p { color: #c5d7e2; margin: 8px 0 16px; }
+    .cta-btn { display: inline-block; background: #25d366; color: #0b2e1a; font-weight: 800; padding: 13px 20px; border-radius: 8px; text-decoration: none; }
     .footer { color: var(--muted); text-align: center; padding: 0 10px 25px; font-size: .79rem; }
     .mobile-label { display: none; }
     @media(max-width: 860px) { .grid { grid-template-columns: 1fr; } .quote { position: static; } }
@@ -121,21 +130,21 @@
   </style>
 </head>
 <body>
-  <div class="demo">Demostración de Nube y Corte · Datos y precios ficticios · No es una factura</div>
-  <header><div class="wrap"><div class="brand"><span class="brand-icon" aria-hidden="true">PL</span><div><strong>PresuListo</strong><small>Talleres y ferreterías</small></div></div><small>Cotizador de práctica</small></div></header>
-  <div class="intro wrap"><h1>Armá un presupuesto en minutos.</h1><p>Escribí el pedido como te lo explicaría un cliente. Revisá las cantidades y los precios antes de compartirlo.</p></div>
+  <div class="demo">Demo de Nube y Corte · Precios de ejemplo</div>
+  <header><div class="wrap"><div class="brand"><span class="brand-icon" aria-hidden="true">PL</span><div><strong>PresuListo</strong><small>Talleres y ferreterías</small></div></div><small>por Nube y Corte</small></div></header>
+  <div class="intro wrap"><h1>Del pedido al presupuesto <span class="hl">en 10 segundos.</span></h1><p>Tu cliente te escribe lo que necesita, vos lo pegás acá y sale el presupuesto con el total, listo para mandar por WhatsApp o imprimir.</p><button type="button" class="try" id="try-now">▶ Probalo con un pedido de ejemplo</button></div>
   <main class="grid wrap">
     <div class="editor">
       <section class="panel smart-box" aria-labelledby="smart-title">
-        <h2 id="smart-title">Reconocer productos y cantidades</h2>
-        <p>El asistente local busca coincidencias en la lista de precios de ejemplo. Toda sugerencia queda para revisión.</p>
+        <h2 id="smart-title">Pegá el pedido del cliente</h2>
+        <p>Reconoce los productos y las cantidades con tu lista de precios.</p>
         <div class="examples">
           <button type="button" id="example-hardware">Ejemplo ferretería</button>
           <button type="button" id="example-workshop">Ejemplo taller</button>
         </div>
         <label for="request">Pedido del cliente</label>
         <textarea id="request" rows="4" maxlength="2000" placeholder="3 bolsas de cemento, 2 litros de pintura, 4 horas de mano de obra"></textarea>
-        <div class="form-row"><button type="button" class="primary" id="analyze">Interpretar pedido</button><span class="helper">Sin enviar los datos a una IA externa.</span></div>
+        <div class="form-row"><button type="button" class="primary" id="analyze">Armar presupuesto</button><span class="helper">Después podés cambiar cantidades y precios.</span></div>
         <p id="analysis-status" class="helper" role="status"></p>
         <ul class="suggestions" id="suggestions"></ul>
         <button type="button" id="use-suggestions" class="primary" style="margin-top:10px" hidden>Agregar al presupuesto</button>
@@ -164,7 +173,7 @@
       <section class="panel" aria-labelledby="details-title">
         <h2 id="details-title">Datos del presupuesto</h2>
         <div class="details">
-          <div><label for="business">Comercio emisor</label><input id="business" placeholder="Ej: Taller de ejemplo" maxlength="80"></div>
+          <div><label for="business">Comercio emisor</label><input id="business" placeholder="Ej: Ferretería San Martín" maxlength="80"></div>
           <div><label for="client">Cliente</label><input id="client" placeholder="Opcional" maxlength="80"></div>
           <div><label for="validity">Vigencia</label><select id="validity"><option value="7">7 días</option><option value="15">15 días</option><option value="30">30 días</option></select></div>
           <div><label for="discount">Descuento (%)</label><input type="number" id="discount" min="0" max="100" step="0.01" value="0"></div>
@@ -182,11 +191,12 @@
       <p class="helper" style="margin-top:9px">Presupuesto orientativo, sujeto a confirmación. No es comprobante fiscal.</p>
       <p id="quote-error" class="quote-error" role="status" hidden></p>
       <details><summary>Ver mensaje para WhatsApp</summary><textarea id="preview" readonly aria-label="Mensaje del presupuesto"></textarea></details>
-      <div class="actions"><button type="button" class="copy" id="copy" disabled>Copiar a WhatsApp</button><button type="button" class="secondary" id="print" disabled>Imprimir / PDF</button></div>
+      <div class="actions"><button type="button" class="copy" id="copy" disabled>Enviar por WhatsApp</button><button type="button" class="secondary" id="print" disabled>Imprimir / PDF</button></div>
       <p id="copy-status" role="status"></p>
     </aside>
   </main>
-  <footer class="footer">PresuListo · Demostración de Nube y Corte</footer>
+  <section class="cta wrap"><h2>¿Lo querés con tus productos y tus precios?</h2><p>Te lo armamos con tu lista y lo probás gratis en tu negocio.</p><a class="cta-btn" href="https://wa.me/5492646308916?text=Hola!%20Vi%20PresuListo%20y%20me%20interesa%20para%20mi%20negocio" target="_blank" rel="noopener">Escribinos por WhatsApp</a></section>
+  <footer class="footer">PresuListo · Hecho por Nube y Corte · San Juan</footer>
   <script src="parser.js"></script>
   <script>
     // Catálogo ficticio para validar el flujo; no es una lista comercial real.
@@ -311,6 +321,7 @@
     $("example-hardware").onclick=()=>{$("request").value="3 bolsas de cemento, 2 litros de pintura, 15 metros de cable, 10 tornillos";clearSuggestions()};
     $("example-workshop").onclick=()=>{$("request").value="4 litros de aceite 10W40, 1 filtro de aceite, 1 filtro de aire, 2 horas de mano de obra";clearSuggestions()};
     $("request").addEventListener("input",clearSuggestions);
+    $("try-now").onclick=()=>{$("example-hardware").click();$("analyze").click();};
     function clearSuggestions(){
       suggestions=[];$("suggestions").replaceChildren();$("use-suggestions").hidden=true;$("analysis-status").textContent="";
     }
@@ -336,8 +347,12 @@
         return item;
       }));
       const recognized=suggestions.filter(s=>byId.has(s.id)&&validQty(s.qty)).length;
-      $("analysis-status").textContent=recognized+" de "+suggestions.length+" conceptos reconocidos. Revisá las sugerencias.";
-      $("use-suggestions").hidden=false;
+      for(let i=lines.length-1;i>=0;i--)if(lines[i].auto)lines.splice(i,1);
+      for(const s of suggestions){const l=newLine(byId.get(s.id),s.qty,s.query);l.auto=true;lines.push(l);}
+      renderLines(); renderQuote();
+      $("analysis-status").textContent=recognized+" de "+suggestions.length+" productos reconocidos y agregados al presupuesto.";
+      const q=$("quote");q.classList.remove("flash");void q.offsetWidth;q.classList.add("flash");
+      if(window.matchMedia("(max-width: 860px)").matches)q.scrollIntoView({behavior:"smooth",block:"start"});
     };
     $("use-suggestions").onclick=()=>{
       for(const s of suggestions) lines.push(newLine(byId.get(s.id),s.qty,s.query));
@@ -446,6 +461,8 @@
     for(const id of ["business","client","validity","discount","notes"])$(id).addEventListener("input",renderQuote);
     $("copy").onclick=async()=>{
       const text=quoteMessage();if(!totals().valid)return;
+      const w=window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+      if(w){$("copy-status").textContent="Se abrió WhatsApp con el presupuesto listo para mandar.";return;}
       try{await navigator.clipboard.writeText(text);$("copy-status").textContent="Presupuesto copiado. Podés pegarlo en WhatsApp.";}
       catch{$("preview").closest("details").open=true;$("preview").focus();$("preview").select();$("copy-status").textContent="Mensaje seleccionado. Copialo manualmente.";}
     };
