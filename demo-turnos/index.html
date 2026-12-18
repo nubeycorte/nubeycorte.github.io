@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbería Filo · Pedí tu turno (demo)</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --txt:#f3f4f6; --mut:#9aa3b2;
+    --acc:#e8b04b; --acc2:#f5c96f; --ok:#22c55e; --off:#3a3f4b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .demo{background:#3b2f12;color:var(--acc2);text-align:center;font-size:13px;padding:8px 12px;border-bottom:1px solid #5a4719}
+  header{position:relative;padding:28px 20px 22px;background:
+      linear-gradient(180deg,rgba(15,17,21,.2),var(--bg)),
+      repeating-linear-gradient(135deg,#1c1f27 0 18px,#171a21 18px 36px)}
+  .wrap{max-width:1080px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:56px;height:56px;border-radius:14px;background:var(--acc);color:#1a1405;display:grid;place-items:center;font-weight:900;font-size:26px;flex:none}
+  h1{margin:0;font-size:26px;letter-spacing:-.01em}
+  .sub{color:var(--mut);font-size:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  main{padding:8px 20px 120px}
+  .grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+  .grid>*{min-width:0}
+  @media(min-width:900px){
+    .grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+    .grid .grid{grid-template-columns:minmax(0,1fr)}
+    .side{position:sticky;top:16px}
+    main{padding-bottom:40px}
+  }
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  h2{margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:10px}
+  .n{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#1a1405;font-size:14px;font-weight:800;display:grid;place-items:center;flex:none}
+  .hint{color:var(--mut);font-size:14px;margin:0 0 14px 36px}
+  .svc{display:grid;gap:10px}
+  .svc button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:#12151b;border:1.5px solid var(--line);border-radius:12px;padding:14px}
+  .svc button:hover{border-color:#4a5162}
+  .svc button[aria-pressed=true]{border-color:var(--acc);background:#211c10}
+  .svc b{display:block}
+  .svc small{color:var(--mut)}
+  .price{font-weight:800;color:var(--acc2);white-space:nowrap}
+  .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+  .days button{flex:none;width:68px;padding:10px 0;border-radius:12px;background:#12151b;border:1.5px solid var(--line);text-align:center}
+  .days button span{display:block;font-size:12px;color:var(--mut);text-transform:capitalize}
+  .days button strong{font-size:20px}
+  .days button[aria-pressed=true]{border-color:var(--acc);background:#211c10}
+  .days button:disabled{opacity:.35;cursor:not-allowed}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:14px}
+  .slots button{padding:10px 0;border-radius:10px;background:#12151b;border:1.5px solid var(--line);font-weight:600}
+  .slots button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1a1405}
+  .slots button:disabled{background:transparent;color:#5b6271;text-decoration:line-through;cursor:not-allowed;border-style:dashed}
+  .empty{color:var(--mut);font-size:14px;margin-top:12px}
+  label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+  input,textarea{width:100%;background:#12151b;border:1.5px solid var(--line);border-radius:10px;color:var(--txt);padding:12px;font:inherit}
+  input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  textarea{resize:vertical;min-height:70px}
+  .field{margin-bottom:12px}
+  .sum dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px}
+  .sum dt{color:var(--mut)}
+  .sum dd{margin:0;font-weight:600}
+  .msg{white-space:pre-wrap;background:#0c0e12;border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:14px;color:#d6dae2;min-height:60px}
+  .btn{width:100%;border:0;border-radius:12px;padding:14px;font-weight:800;background:var(--acc);color:#1a1405;margin-top:12px}
+  .btn:disabled{background:var(--off);color:#8a90a0;cursor:not-allowed}
+  .btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--txt);font-weight:600}
+  .note{font-size:13px;color:var(--mut);margin-top:12px}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ok);color:#06210f;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(15,17,21,.96);border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:12px;align-items:center;backdrop-filter:blur(6px)}
+  .bar .info{flex:1;font-size:14px;color:var(--mut);min-width:0}
+  .bar .info b{color:var(--txt);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .btn{width:auto;margin:0;padding:12px 18px}
+  @media(min-width:900px){.bar{display:none}}
+  footer{text-align:center;color:#6b7280;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<div class="demo" role="note">DEMO de Nube y Corte · Negocio ficticio. No se reserva ni se envía nada.</div>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">F</div>
+      <div>
+        <h1>Barbería Filo</h1>
+        <div class="sub">Cortes, barba y color · Ejemplo</div>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip">Lun a sáb · 9 a 13 y 16 a 21 h</span>
+      <span class="chip">Domingo cerrado</span>
+      <span class="chip">Efectivo o transferencia</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <div class="grid">
+      <section aria-labelledby="t1">
+        <h2 id="t1"><span class="n">1</span>Elegí el servicio</h2>
+        <p class="hint">Cada servicio tiene su duración: los horarios se acomodan solos.</p>
+        <div class="svc" id="svc"></div>
+      </section>
+
+      <section aria-labelledby="t2">
+        <h2 id="t2"><span class="n">2</span>Elegí día y horario</h2>
+        <p class="hint">Los horarios tachados ya están ocupados (simulados).</p>
+        <div class="days" id="days" role="group" aria-label="Días"></div>
+        <div class="slots" id="slots" role="group" aria-label="Horarios"></div>
+        <p class="empty" id="slotsEmpty" hidden></p>
+      </section>
+
+      <section aria-labelledby="t3">
+        <h2 id="t3"><span class="n">3</span>Tus datos <small style="color:var(--mut);font-weight:400">(opcional)</small></h2>
+        <p class="hint">Así el barbero sabe quién viene.</p>
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" autocomplete="off" maxlength="40" placeholder="Ej: Juan">
+        </div>
+        <div class="field">
+          <label for="nota">Algo que quieras aclarar</label>
+          <textarea id="nota" maxlength="160" placeholder="Ej: degradé bajo, traigo foto de referencia"></textarea>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <section class="sum" aria-labelledby="t4" id="resumen">
+        <h2 id="t4"><span class="n">4</span>Tu solicitud</h2>
+        <p class="hint">Revisala y copiá el mensaje de prueba.</p>
+        <dl>
+          <dt>Servicio</dt><dd id="rSvc">—</dd>
+          <dt>Día</dt><dd id="rDia">—</dd>
+          <dt>Horario</dt><dd id="rHora">—</dd>
+          <dt>Precio</dt><dd id="rPrecio">—</dd>
+        </dl>
+        <div class="msg" id="msg" aria-live="polite">Elegí servicio, día y horario para ver el mensaje.</div>
+        <button class="btn" id="copiar" disabled>Copiar mensaje</button>
+        <button class="btn sec" id="wa" disabled>Enviar por WhatsApp (desactivado en la demo)</button>
+        <p class="note">⏳ Es una <b>solicitud</b>: el turno queda reservado cuando la barbería te confirma por WhatsApp.</p>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<div class="bar" id="bar">
+  <div class="info"><span>Tu turno</span><b id="barTxt">Elegí servicio y horario</b></div>
+  <button class="btn" id="irResumen" disabled>Ver resumen</button>
+</div>
+<div class="toast" id="toast" role="status">Mensaje copiado ✓</div>
+
+<footer>Demo hecha por Nube y Corte · Datos y negocio ficticios</footer>
+
+<script>
+const SERVICIOS = [
+  {id:'corte', nombre:'Corte de pelo', min:30, precio:9000},
+  {id:'corte-barba', nombre:'Corte + barba', min:45, precio:13000},
+  {id:'barba', nombre:'Perfilado de barba', min:20, precio:6000},
+  {id:'nino', nombre:'Corte niño (hasta 12)', min:30, precio:7500},
+  {id:'color', nombre:'Color / mechas', min:90, precio:25000},
+];
+const FRANJAS = [[9*60, 13*60], [16*60, 21*60]];
+const PASO = 15;
+const DIAS_VISTA = 10;
+const fmt$ = n => '$' + n.toLocaleString('es-AR');
+const hhmm = m => String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
+const st = {svc:null, dia:null, hora:null};
+
+// Ocupados simulados, estables por fecha (pseudoaleatorio con semilla)
+function ocupados(fecha){
+  let s = fecha.getFullYear()*372 + fecha.getMonth()*31 + fecha.getDate();
+  const rnd = () => (s = (s*9301 + 49297) % 233280) / 233280;
+  const bloques = [];
+  for (const [a,b] of FRANJAS){
+    for (let m=a; m<b; m+=30){ if (rnd() < 0.32) bloques.push([m, m+30]); }
+  }
+  return bloques;
+}
+function libres(fecha, dur){
+  const occ = ocupados(fecha), out = [];
+  const ahora = new Date(), esHoy = fecha.toDateString() === ahora.toDateString();
+  const minAhora = ahora.getHours()*60 + ahora.getMinutes() + 30;
+  for (const [a,b] of FRANJAS){
+    for (let m=a; m+dur<=b; m+=PASO){
+      const choca = occ.some(([x,y]) => m < y && m+dur > x);
+      const pasado = esHoy && m < minAhora;
+      out.push({m, ok: !choca && !pasado});
+    }
+  }
+  return out;
+}
+
+const $ = id => document.getElementById(id);
+const fmtDia = d => d.toLocaleDateString('es-AR',{weekday:'long', day:'numeric', month:'long'});
+
+function pintarServicios(){
+  $('svc').innerHTML = '';
+  for (const s of SERVICIOS){
+    const b = document.createElement('button');
+    b.type='button'; b.setAttribute('aria-pressed', st.svc===s);
+    b.innerHTML = `<span><b>${s.nombre}</b><small>${s.min} min</small></span><span class="price">${fmt$(s.precio)}</span>`;
+    b.onclick = () => { st.svc = s; st.hora = null; render(); };
+    $('svc').appendChild(b);
+  }
+}
+function pintarDias(){
+  $('days').innerHTML = '';
+  const base = new Date(); base.setHours(0,0,0,0);
+  for (let i=0;i<DIAS_VISTA;i++){
+    const d = new Date(base); d.setDate(base.getDate()+i);
+    const b = document.createElement('button');
+    b.type='button';
+    const cerrado = d.getDay()===0;
+    b.disabled = cerrado;
+    const sel = st.dia && st.dia.getTime()===d.getTime();
+    b.setAttribute('aria-pressed', !!sel);
+    b.setAttribute('aria-label', fmtDia(d) + (cerrado?' (cerrado)':''));
+    b.innerHTML = `<span>${i===0?'hoy':d.toLocaleDateString('es-AR',{weekday:'short'}).replace('.','')}</span><strong>${d.getDate()}</strong>`;
+    b.onclick = () => { st.dia = d; st.hora = null; render(); };
+    $('days').appendChild(b);
+  }
+}
+function pintarSlots(){
+  const cont = $('slots'), vacio = $('slotsEmpty');
+  cont.innerHTML = ''; vacio.hidden = true;
+  if (!st.svc){ vacio.hidden=false; vacio.textContent='Primero elegí un servicio.'; return; }
+  if (!st.dia){ vacio.hidden=false; vacio.textContent='Ahora elegí un día.'; return; }
+  const lista = libres(st.dia, st.svc.min);
+  if (!lista.some(x=>x.ok)){ vacio.hidden=false; vacio.textContent='No quedan horarios ese día. Probá con otro.'; }
+  for (const {m,ok} of lista){
+    const b = document.createElement('button');
+    b.type='button'; b.textContent = hhmm(m); b.disabled = !ok;
+    b.setAttribute('aria-pressed', st.hora===m);
+    if (!ok) b.setAttribute('aria-label', hhmm(m)+' ocupado');
+    b.onclick = () => { st.hora = m; render(); };
+    cont.appendChild(b);
+  }
+}
+function mensaje(){
+  if (!(st.svc && st.dia && st.hora!=null)) return null;
+  const nom = $('nombre').value.trim(), nota = $('nota').value.trim();
+  let t = `Hola! Quiero pedir un turno de prueba:\n`;
+  t += `• ${st.svc.nombre} (${st.svc.min} min) - ${fmt$(st.svc.precio)}\n`;
+  t += `• ${fmtDia(st.dia)} a las ${hhmm(st.hora)}\n`;
+  if (nom) t += `• A nombre de: ${nom}\n`;
+  if (nota) t += `• Aclaración: ${nota}\n`;
+  t += `¿Me lo confirmás?`;
+  return t;
+}
+function pintarResumen(){
+  $('rSvc').textContent = st.svc ? `${st.svc.nombre} · ${st.svc.min} min` : '—';
+  $('rDia').textContent = st.dia ? fmtDia(st.dia) : '—';
+  $('rHora').textContent = st.hora!=null ? `${hhmm(st.hora)} a ${hhmm(st.hora + (st.svc?st.svc.min:0))}` : '—';
+  $('rPrecio').textContent = st.svc ? fmt$(st.svc.precio) : '—';
+  const m = mensaje();
+  $('msg').textContent = m || 'Elegí servicio, día y horario para ver el mensaje.';
+  $('copiar').disabled = !m;
+  $('irResumen').disabled = !m;
+  $('barTxt').textContent = m ? `${st.svc.nombre} · ${st.dia.toLocaleDateString('es-AR',{weekday:'short',day:'numeric'})} ${hhmm(st.hora)}` : (st.svc ? st.svc.nombre + ' · falta horario' : 'Elegí servicio y horario');
+}
+function render(){ pintarServicios(); pintarDias(); pintarSlots(); pintarResumen(); }
+
+$('nombre').addEventListener('input', pintarResumen);
+$('nota').addEventListener('input', pintarResumen);
+$('irResumen').onclick = () => $('resumen').scrollIntoView({behavior:'smooth', block:'start'});
+$('copiar').onclick = async () => {
+  const m = mensaje(); if (!m) return;
+  let copied = false;
+  try { await navigator.clipboard.writeText(m); copied = true; }
+  catch {
+    const ta=document.createElement('textarea'); ta.value=m; document.body.appendChild(ta);
+    ta.select();
+    try { copied = document.execCommand('copy'); } catch { /* manual copy below */ }
+    ta.remove();
+  }
+  if (!copied) {
+    const range = document.createRange();
+    range.selectNodeContents($('msg'));
+    const selection = window.getSelection();
+    selection.removeAllRanges(); selection.addRange(range);
+  }
+  const t=$('toast');
+  t.textContent = copied ? 'Mensaje copiado ✓' : 'Seleccionado: copiá el texto';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2400);
+};
+render();
+</script>
+</body>
+</html>

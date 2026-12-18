@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nube y Corte · Menús con pedidos a WhatsApp</title>
-<meta name="description" content="Menús y catálogos con pedidos a tu WhatsApp, webs, reels y Google Maps para negocios de toda Argentina. Muestra gratis: primero lo ves andando, después pagás.">
+<title>Nube y Corte · Menús, catálogos y automatizaciones</title>
+<meta name="description" content="Menús y catálogos con pedidos a WhatsApp, webs, reels, Google Maps y herramientas de turnos, presupuestos y compras para negocios de Argentina.">
 <meta property="og:title" content="Pedidos que llegan armados a tu WhatsApp · Nube y Corte">
-<meta property="og:description" content="Mirá 4 trabajos reales y probalos en tu celu. Te armamos el tuyo gratis: primero lo ves andando, después decidís.">
+<meta property="og:description" content="Mirá nuestros trabajos y probá las demos de turnos, catálogos, presupuestos y compras. Te ayudamos a digitalizar tu negocio.">
 <meta property="og:image" content="https://nubeycorte.github.io/portada-link.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -46,13 +46,15 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0}
 .cta{position:fixed;left:0;right:0;bottom:0;padding:12px 18px 16px;background:linear-gradient(transparent,var(--bg) 35%)}
 .cta a{display:block;max-width:684px;margin:0 auto;text-align:center;background:var(--a);color:#06121b;font-weight:800;border-radius:999px;padding:15px}
 .trab{display:grid;grid-template-columns:1fr 1fr;gap:10px}.trab a{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:block}.trab img{width:100%;aspect-ratio:9/13;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}.trab div{padding:10px 12px 12px}.trab b{display:block;font-size:15px}.trab small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35;margin-top:3px}.trab i{font-style:normal;display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:2px 6px;margin-bottom:6px}.trab .cli{background:var(--b);color:#111}.trab .mu{background:#263445;color:var(--a)}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}.tool h3{font-size:17px}.tool p{font-size:14px;line-height:1.45;color:var(--mut);flex:1}.tool a{font-size:14px;color:var(--a);font-weight:700;margin-top:3px}.tool .type{color:var(--b);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}.tool-cta{display:inline-block;background:#1d3547;border:1px solid #39566d;color:var(--a);border-radius:12px;padding:11px 15px;margin-top:18px;font-weight:700;font-size:14px}@media(max-width:400px){.tools{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="logo">NUBE Y CORTE</div>
   <h1>Los pedidos te llegan <em>armados a tu WhatsApp</em></h1>
-  <p class="lead">Menú o catálogo digital: tu cliente elige, pone su dirección y te llega el pedido escrito, sin audios ni errores. Pago único, sin comisiones. También reels, webs y Google Maps.</p>
+  <p class="lead">Menú o catálogo digital: tu cliente elige y te llega el pedido escrito a WhatsApp. También hacemos reels, webs, Google Maps y herramientas para organizar turnos, presupuestos y compras.</p>
+  <a class="tool-cta" href="#automatizaciones">Probá las herramientas para tu negocio ↓</a>
   <div class="chips"><span>📍 Desde San Juan para todo el país</span><span>💬 Todo a distancia</span><span>⚡ Muestra en 24 h</span><span>✅ Primero lo ves, después pagás</span></div>
   <div class="ok">🎁 <b>Muestra gratis:</b> te armamos el menú o la web con tus datos, lo probás funcionando y recién ahí decidís. Si no te sirve, no pagás nada.</div>
 </div></header>
@@ -71,6 +73,20 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0}
     <a href="https://santinopereyra201214-hash.github.io/lacatalina-salon/"><img src="trabajos/lacatalina-salon.jpg" alt="Web de salón de eventos" loading="lazy"><div><i class="mu">Muestra gratis</i><b>Web para salón de eventos</b><small>Fotos, servicios y consulta de fechas libres</small></div></a>
     <a href="colab/reel-empanadas.mp4"><img src="trabajos/elhornito.jpg" alt="Reel para gastronomía" loading="lazy"><div><i class="mu">Muestra gratis</i><b>Reels para tu negocio</b><small>Con tus fotos, música y textos. Tocá para ver uno</small></div></a>
   </div>
+
+  <section id="automatizaciones" aria-labelledby="automatizaciones-title">
+    <h2 id="automatizaciones-title">Herramientas para tu negocio</h2>
+    <p class="lead" style="font-size:15px">Automatizaciones que podemos adaptar a tu forma de trabajar. Probá las demos con datos ficticios y consultanos por tu caso.</p>
+    <div class="tools">
+      <article class="tool"><span class="type">Turnos</span><h3>Agenda de solicitudes</h3><p>Elegí servicio, día y horario y prepará una solicitud de turno para confirmar con el negocio.</p><a href="demo-turnos/">Probar agenda →</a></article>
+      <article class="tool"><span class="type">Distribuidoras</span><h3>Catálogo mayorista</h3><p>Buscá productos, elegí bultos, revisá descuentos y prepará el pedido para WhatsApp.</p><a href="demo-distribuidora/">Probar catálogo →</a></article>
+      <article class="tool"><span class="type">Talleres y ferreterías</span><h3>Cotizador inteligente</h3><p>Pasá un pedido escrito a un presupuesto editable, calculá cantidades y compartilo.</p><a href="demo-cotizador/">Probar cotizador →</a></article>
+      <article class="tool"><span class="type">Proveedores</span><h3>Fotos y PDF a Excel</h3><p>Convertimos una lista de precios en una planilla revisable con productos y precios. Mirá el ejemplo de entrada y salida.</p><a href="demo-digitalizador/ejemplo.pdf">Ver PDF de muestra →</a><a href="demo-digitalizador/ejemplo.xlsx" download>Descargar Excel de ejemplo →</a></article>
+      <article class="tool"><span class="type">Compras</span><h3>Comparador de proveedores</h3><p>Importá dos listas, encontrá diferencias de precio e identificá datos que necesitan revisión.</p><a href="demo-comparador/">Probar comparador →</a></article>
+      <article class="tool"><span class="type">Abastecimiento</span><h3>Generador de pedidos</h3><p>Elegí cantidades, proveedores y fletes; prepará borradores de compra y exportalos.</p><a href="demo-pedidos-compra/">Probar generador →</a></article>
+    </div>
+    <a class="tool-cta" href="https://ig.me/m/nubeycorte">Consultanos por una herramienta para tu negocio →</a>
+  </section>
 
   <h2>Para tu evento</h2>
 

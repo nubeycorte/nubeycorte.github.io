@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#17344b">
+  <title>PresuListo · Cotizador inteligente (demo)</title>
+  <style>
+    :root { color: #1f3241; background: #edf1f2; font-family: "Segoe UI", system-ui, sans-serif; --navy: #17344b; --muted: #536772; --line: #d3dfe3; --orange: #f6b658; --green: #146440; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: .48; cursor: default; }
+    :focus-visible { outline: 3px solid #a84c13; outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1250px, 100% - 44px); margin-inline: auto; }
+    .demo { background: #f7e8cd; color: #674a21; padding: 8px 12px; text-align: center; font-size: .8rem; font-weight: 650; }
+    header { background: var(--navy); color: white; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 80px; }
+    .brand { display: flex; gap: 12px; align-items: center; }
+    .brand-icon { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 6px; background: var(--orange); color: var(--navy); font-weight: 850; font-size: 1.3rem; }
+    .brand strong { display: block; font-size: 1.65rem; letter-spacing: -.6px; line-height: 1.05; }
+    .brand small { color: #c5d7e2; font-size: .84rem; }
+    header small { color: #c5d7e2; font-size: .8rem; }
+    .intro { padding-block: 27px 18px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font: 800 clamp(2rem, 4vw, 3.1rem)/1.04 "Bahnschrift", "Segoe UI", sans-serif; letter-spacing: -.04em; }
+    .intro p { color: var(--muted); margin-top: 8px; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(318px, 1fr); align-items: start; gap: 22px; padding-bottom: 42px; }
+    .editor { display: grid; gap: 13px; min-width: 0; }
+    .panel { border: 1px solid var(--line); padding: 18px; background: #fff; border-radius: 8px; min-width: 0; }
+    .panel h2 { font-size: 1.3rem; letter-spacing: -.025em; }
+    .panel h2 + p { margin-top: 6px; color: var(--muted); font-size: .9rem; line-height: 1.4; }
+    .smart-box { border-top: 5px solid var(--orange); }
+    label { display: block; font-weight: 650; font-size: .84rem; margin: 0 0 5px; }
+    input, textarea, select { width: 100%; min-width: 0; min-height: 40px; padding: 9px; border: 1px solid #aabfc7; background: white; border-radius: 5px; font-size: .95rem; }
+    textarea { resize: vertical; }
+    .examples { display: flex; flex-wrap: wrap; gap: 6px; margin: 13px 0 9px; }
+    .examples button, .secondary { border: 1px solid #abc0c7; background: #f4f7f8; border-radius: 6px; padding: 8px 12px; min-height: 37px; color: var(--navy); font-size: .87rem; font-weight: 700; }
+    .primary { border: 0; background: var(--navy); color: white; padding: 10px 14px; font-weight: 750; min-height: 42px; border-radius: 6px; }
+    .form-row { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+    .helper { color: var(--muted); font-size: .8rem; }
+    .suggestions { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 5px; }
+    .suggestion { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 5px; background: #f4f8f6; font-size: .9rem; }
+    .suggestion.unmatched { background: #fff6e5; }
+    .suggestion small { display: block; margin-top: 3px; color: var(--muted); font-size: .79rem; }
+    .suggestion strong { color: var(--green); text-align: right; }
+    .suggestion.unmatched strong { color: #9b5620; }
+    .add-catalog { display: grid; grid-template-columns: minmax(0,1fr) 85px auto; gap: 8px; align-items: end; margin: 14px 0 9px; }
+    .add-custom { padding-inline: 0; background: transparent; border: 0; color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .import { background: #f4f7f8; border: 1px solid var(--line); padding: 10px; border-radius: 6px; }
+    .import p { margin-block: 7px; font-size: .8rem; color: var(--muted); }
+    .import button { margin: 7px 0; }
+    .line-head, .line-item { display: grid; grid-template-columns: minmax(0, 1fr) 72px 106px 84px 32px; align-items: center; gap: 8px; }
+    .line-head { color: var(--muted); font-size: .76rem; font-weight: 700; margin-top: 15px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+    .line-item { padding-block: 9px; border-bottom: 1px solid var(--line); }
+    .line-item input { padding: 7px; }
+    .line-item input.invalid { border: 2px solid #b3481c; }
+    .line-total { text-align: right; font-size: .86rem; font-weight: 750; white-space: nowrap; }
+    .line-item small { color: var(--muted); display: block; margin-top: 3px; font-size: .72rem; }
+    .remove { width: 32px; height: 33px; border: 1px solid var(--line); border-radius: 5px; background: white; color: #9c301c; font-weight: 800; }
+    .empty { padding: 15px 0; color: var(--muted); font-size: .9rem; }
+    .details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin-top: 14px; }
+    .details .wide { grid-column: 1/-1; }
+    .quote { position: sticky; top: 18px; padding: 19px; border: 1px solid var(--line); border-top: 5px solid var(--navy); border-radius: 8px; background: #fff; }
+    .quote-caption { display: flex; justify-content: space-between; gap: 10px; align-items: center; border-bottom: 2px solid var(--navy); padding-bottom: 11px; }
+    .quote h2 { font-size: 1.45rem; letter-spacing: -.035em; }
+    .draft { background: #fce8c7; color: #6c4010; padding: 4px 8px; border-radius: 4px; font-weight: 750; font-size: .77rem; }
+    .quote-meta { color: var(--muted); font-size: .82rem; line-height: 1.45; margin: 10px 0 8px; }
+    .quote-lines { list-style: none; padding: 0; margin: 0 0 9px; }
+    .quote-line { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px; border-bottom: 1px solid var(--line); padding: 9px 0; font-size: .9rem; }
+    .quote-line strong, .line-total { font-variant-numeric: tabular-nums; }
+    .quote-line small { display:block; color:var(--muted); font-size:.76rem; margin-top:3px; }
+    .quote-totals { display: grid; gap: 6px; margin-top: 8px; }
+    .quote-totals div { display: flex; gap: 10px; justify-content: space-between; font-size: .9rem; }
+    .quote-totals .final-total { border-top: 2px solid var(--navy); padding-top: 8px; margin-top: 5px; font-size: 1.5rem; font-weight: 850; color: var(--navy); }
+    .quote-notes { color: var(--muted); white-space: pre-wrap; margin-top: 11px; font-size: .82rem; overflow-wrap: anywhere; }
+    .quote-error { color: #9b4615; margin-top: 8px; font-size: .84rem; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+    .actions button { min-height: 45px; border-radius: 5px; font-weight: 750; font-size: .84rem; }
+    .copy { border: 0; background: var(--green); color: white; }
+    #preview { font-size: .82rem; min-height: 145px; margin-top: 8px; }
+    details { margin-top: 15px; font-size: .84rem; }
+    details summary { cursor: pointer; font-weight: 700; }
+    #copy-status { color: var(--green); font-weight: 650; margin-top: 5px; font-size: .85rem; }
+    .footer { color: var(--muted); text-align: center; padding: 0 10px 25px; font-size: .79rem; }
+    .mobile-label { display: none; }
+    @media(max-width: 860px) { .grid { grid-template-columns: 1fr; } .quote { position: static; } }
+    @media(max-width: 580px) {
+      .wrap { width: calc(100% - 28px); }
+      header .wrap { min-height: 65px; }
+      .brand strong { font-size:1.38rem; }
+      .brand small { font-size:.73rem; }
+      .brand-icon { width:38px;height:38px; }
+      header small { text-align:right; }
+      .intro { padding-block: 20px 14px; }
+      .intro p { font-size: .88rem; }
+      .panel,.quote { padding: 13px; }
+      .line-head { display: none; }
+      .line-item { grid-template-columns: minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr) 32px; gap: 5px; }
+      .line-name { grid-column: 1 / 4; }
+      .remove { grid-column: 4; grid-row: 1; }
+      .line-item .qty-field { grid-column: 1; }
+      .line-item .price-field { grid-column: 2; }
+      .line-total { grid-column: 3 / -1; padding-top: 21px; }
+      .mobile-label { display:block; color:var(--muted); font-size:.72rem; font-weight:650; margin-bottom:4px; }
+      .line-item input { padding: 7px 5px; }
+      .add-catalog { grid-template-columns: minmax(0,1fr) 76px; }
+      .add-catalog button { grid-column: 1/-1; }
+    }
+    @media print {
+      body { background: #fff; color: #111; }
+      .demo, header, .intro, .editor, .actions, .footer, details, #copy-status, .quote-error { display: none !important; }
+      .grid { display:block; width:100%; margin:0; padding:0; }
+      .quote { position:static; border:0; padding:0; }
+      .quote-line { break-inside: avoid; }
+      @page { margin: 18mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo">Demostración de Nube y Corte · Datos y precios ficticios · No es una factura</div>
+  <header><div class="wrap"><div class="brand"><span class="brand-icon" aria-hidden="true">PL</span><div><strong>PresuListo</strong><small>Talleres y ferreterías</small></div></div><small>Cotizador de práctica</small></div></header>
+  <div class="intro wrap"><h1>Armá un presupuesto en minutos.</h1><p>Escribí el pedido como te lo explicaría un cliente. Revisá las cantidades y los precios antes de compartirlo.</p></div>
+  <main class="grid wrap">
+    <div class="editor">
+      <section class="panel smart-box" aria-labelledby="smart-title">
+        <h2 id="smart-title">Reconocer productos y cantidades</h2>
+        <p>El asistente local busca coincidencias en la lista de precios de ejemplo. Toda sugerencia queda para revisión.</p>
+        <div class="examples">
+          <button type="button" id="example-hardware">Ejemplo ferretería</button>
+          <button type="button" id="example-workshop">Ejemplo taller</button>
+        </div>
+        <label for="request">Pedido del cliente</label>
+        <textarea id="request" rows="4" maxlength="2000" placeholder="3 bolsas de cemento, 2 litros de pintura, 4 horas de mano de obra"></textarea>
+        <div class="form-row"><button type="button" class="primary" id="analyze">Interpretar pedido</button><span class="helper">Sin enviar los datos a una IA externa.</span></div>
+        <p id="analysis-status" class="helper" role="status"></p>
+        <ul class="suggestions" id="suggestions"></ul>
+        <button type="button" id="use-suggestions" class="primary" style="margin-top:10px" hidden>Agregar al presupuesto</button>
+      </section>
+      <section class="panel" aria-labelledby="lines-title">
+        <h2 id="lines-title">Insumos y mano de obra</h2>
+        <p>Editá precios, cantidades o agregá un concepto especial.</p>
+        <div class="add-catalog">
+          <div><label for="catalog">Producto de la lista</label><select id="catalog"></select></div>
+          <div><label for="add-qty">Cantidad</label><input type="number" id="add-qty" min="0.001" max="100000" step="0.001" value="1"></div>
+          <button type="button" id="add-item" class="primary">Agregar</button>
+        </div>
+        <button type="button" class="add-custom" id="custom">+ Concepto personalizado</button>
+        <details class="import">
+          <summary>Cargar otra lista de precios</summary>
+          <p>Usá un CSV exportado desde Excel. Columnas: id, nombre, unidad, precio, alias (separados por |), rubro. La carga se hace en tu navegador.</p>
+          <button type="button" class="secondary" id="download-catalog">Descargar modelo CSV</button>
+          <label for="catalog-file">Archivo CSV</label>
+          <input type="file" id="catalog-file" accept=".csv,text/csv">
+          <p id="import-status" role="status"></p>
+        </details>
+        <div class="line-head" aria-hidden="true"><span>Concepto y unidad</span><span>Cant.</span><span>Precio unit.</span><span style="text-align:right">Importe</span></div>
+        <p class="empty" id="empty">Todavía no hay conceptos en el presupuesto.</p>
+        <div id="lines"></div>
+      </section>
+      <section class="panel" aria-labelledby="details-title">
+        <h2 id="details-title">Datos del presupuesto</h2>
+        <div class="details">
+          <div><label for="business">Comercio emisor</label><input id="business" placeholder="Ej: Taller de ejemplo" maxlength="80"></div>
+          <div><label for="client">Cliente</label><input id="client" placeholder="Opcional" maxlength="80"></div>
+          <div><label for="validity">Vigencia</label><select id="validity"><option value="7">7 días</option><option value="15">15 días</option><option value="30">30 días</option></select></div>
+          <div><label for="discount">Descuento (%)</label><input type="number" id="discount" min="0" max="100" step="0.01" value="0"></div>
+          <div class="wide"><label for="notes">Aclaraciones</label><textarea id="notes" rows="2" maxlength="250" placeholder="Condiciones, plazos o disponibilidad"></textarea></div>
+        </div>
+      </section>
+    </div>
+    <aside class="quote" id="quote" aria-labelledby="quote-title">
+      <div class="quote-caption"><h2 id="quote-title">Presupuesto</h2><span class="draft">DEMO</span></div>
+      <p class="quote-meta" id="quote-meta"></p>
+      <p class="empty" id="quote-empty">El resumen aparece al agregar conceptos.</p>
+      <ul class="quote-lines" id="quote-lines"></ul>
+      <div class="quote-totals"><div><span>Subtotal</span><output id="subtotal">$0</output></div><div><span>Descuento</span><output id="discount-total">$0</output></div><div class="final-total"><span>Total</span><output id="total">$0</output></div></div>
+      <p class="quote-notes" id="quote-notes" hidden></p>
+      <p class="helper" style="margin-top:9px">Presupuesto orientativo, sujeto a confirmación. No es comprobante fiscal.</p>
+      <p id="quote-error" class="quote-error" role="status" hidden></p>
+      <details><summary>Ver mensaje para WhatsApp</summary><textarea id="preview" readonly aria-label="Mensaje del presupuesto"></textarea></details>
+      <div class="actions"><button type="button" class="copy" id="copy" disabled>Copiar a WhatsApp</button><button type="button" class="secondary" id="print" disabled>Imprimir / PDF</button></div>
+      <p id="copy-status" role="status"></p>
+    </aside>
+  </main>
+  <footer class="footer">PresuListo · Demostración de Nube y Corte</footer>
+  <script src="parser.js"></script>
+  <script>
+    // Catálogo ficticio para validar el flujo; no es una lista comercial real.
+    const catalog = [
+      {id:"F01",group:"Ferretería",name:"Cemento 50 kg",unit:"bolsa",price:12500,aliases:["cemento","bolsa de cemento","bolsas de cemento","cemento 50 kg"]},
+      {id:"F02",group:"Ferretería",name:"Pintura látex blanca",unit:"litro",price:3400,aliases:["pintura","pintura blanca","latex","litro de pintura","litros de pintura"]},
+      {id:"F03",group:"Ferretería",name:"Cable eléctrico 2,5 mm",unit:"metro",price:1850,aliases:["cable","cable electrico","metros de cable","metro de cable"]},
+      {id:"F04",group:"Ferretería",name:"Tornillos para madera",unit:"unidad",price:140,aliases:["tornillo","tornillos","tornillos madera"]},
+      {id:"F05",group:"Ferretería",name:"Arena",unit:"bolsa",price:2700,aliases:["arena","bolsa de arena","bolsas de arena"]},
+      {id:"F06",group:"Ferretería",name:"Rodillo de pintura",unit:"unidad",price:3900,aliases:["rodillo","rodillos","rodillo para pintar"]},
+      {id:"F07",group:"Ferretería",name:"Caño PVC 40 mm",unit:"metro",price:2950,aliases:["caño pvc","pvc","metros de caño","caño pvc 40 mm"]},
+      {id:"T01",group:"Taller",name:"Aceite 10W40",unit:"litro",price:11400,aliases:["aceite","aceite 10w40","10w40","litros de aceite","litro de aceite"]},
+      {id:"T02",group:"Taller",name:"Filtro de aceite",unit:"unidad",price:8500,aliases:["filtro aceite","filtro de aceite","filtros de aceite"]},
+      {id:"T03",group:"Taller",name:"Filtro de aire",unit:"unidad",price:9600,aliases:["filtro aire","filtro de aire","filtros de aire"]},
+      {id:"T04",group:"Taller",name:"Pastillas de freno",unit:"juego",price:26800,aliases:["pastillas","pastillas de freno","juego de pastillas"]},
+      {id:"T05",group:"Taller",name:"Diagnóstico",unit:"servicio",price:18000,aliases:["diagnostico","revision","diagnostico scanner","scanner"]},
+      {id:"S01",group:"Servicios",name:"Mano de obra",unit:"hora",price:12000,aliases:["mano de obra","hora de trabajo","horas de mano de obra","horas de trabajo"]}
+    ];
+    const sampleCatalog = [...catalog];
+    const byId = new Map(catalog.map(p => [p.id,p]));
+    const $ = id => document.getElementById(id);
+    const money = new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",minimumFractionDigits:0,maximumFractionDigits:2});
+    const quantityFormat = new Intl.NumberFormat("es-AR",{maximumFractionDigits:3});
+    const lines = [];
+    let nextLine = 0;
+    let suggestions = [];
+    const validQty = value => Number.isFinite(value) && value>=0.001 && value<=100000;
+    const validPrice = value => Number.isFinite(value) && value>=0 && value<=100000000;
+    const cents = value => Math.round((value+Number.EPSILON)*100);
+    const amount = value => money.format(value/100);
+    const now = new Date().toLocaleDateString("es-AR");
+
+    function create(tag,text="",className="") {
+      const el=document.createElement(tag);
+      el.textContent=text;
+      if(className) el.className=className;
+      return el;
+    }
+    function newLine(product,qty,query=""){
+      return {id:String(++nextLine),name:product?.name||query,unit:product?.unit||"personalizado",qty:validQty(qty)?qty:null,price:product?.price??null};
+    }
+    function productOption(product){
+      const option=create("option",product.name+" · "+money.format(product.price)+"/"+product.unit);
+      option.value=product.id;
+      return option;
+    }
+    function renderCatalog(){
+      $("catalog").replaceChildren();
+      for(const group of new Set(catalog.map(product=>product.group))){
+        const options=document.createElement("optgroup"); options.label=group;
+        options.append(...catalog.filter(p=>p.group===group).map(productOption));
+        $("catalog").append(options);
+      }
+    }
+    renderCatalog();
+
+    function readCsv(text){
+      const content=text.replace(/^\uFEFF/,"");
+      const separator=content.split(/\r?\n/,1)[0].includes(";")?";":",";
+      const rows=[];
+      let row=[], field="", quoted=false;
+      for(let i=0;i<content.length;i++){
+        const c=content[i];
+        if(c==='"'){
+          if(quoted&&content[i+1]==='"'){field+='"';i++;}
+          else quoted=!quoted;
+        }else if(!quoted&&(c===separator||c==="\n"||c==="\r")){
+          row.push(field.trim());field="";
+          if(c!==separator){
+            if(c==="\r"&&content[i+1]==="\n")i++;
+            if(row.some(Boolean))rows.push(row);
+            row=[];
+          }
+        }else field+=c;
+      }
+      if(quoted)throw Error("Hay una comilla sin cerrar en el CSV.");
+      row.push(field.trim());if(row.some(Boolean))rows.push(row);
+      return rows;
+    }
+    function readPrice(value){
+      if(/^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(value))return Number(value.replaceAll(".","").replace(",","."));
+      if(/^\d+(?:[.,]\d{1,2})?$/.test(value))return Number(value.replace(",","."));
+      return NaN;
+    }
+    function catalogFromCsv(text){
+      const [header,...rows]=readCsv(text);
+      if(!header||!rows.length)throw Error("El CSV no tiene productos.");
+      const columns=new Map(header.map((name,index)=>[name.toLowerCase(),index]));
+      for(const name of ["id","nombre","unidad","precio"])if(!columns.has(name))throw Error("Falta la columna "+name+".");
+      if(rows.length>5000)throw Error("El máximo de la demo es 5.000 productos.");
+      const ids=new Set();
+      return rows.map((row,index)=>{
+        const get=name=>row[columns.get(name)]||"";
+        const id=get("id"),name=get("nombre"),unit=get("unidad"),price=readPrice(get("precio"));
+        if(!id||!name||!unit||!validPrice(price)||ids.has(id))throw Error("Revisá los datos o el ID duplicado en la fila "+(index+2)+".");
+        ids.add(id);
+        return {id,name,unit,price,group:get("rubro")||"Importado",aliases:get("alias").split("|").map(s=>s.trim()).filter(Boolean)};
+      });
+    }
+    $("catalog-file").addEventListener("change",async event=>{
+      const file=event.target.files[0];if(!file)return;
+      event.target.disabled=true;
+      try{
+        if(file.size>1_000_000)throw Error("El archivo supera 1 MB.");
+        const imported=catalogFromCsv(await file.text());
+        catalog.splice(0,catalog.length,...imported);
+        byId.clear();for(const product of imported)byId.set(product.id,product);
+        renderCatalog();clearSuggestions();
+        $("import-status").textContent=imported.length+(imported.length===1?" producto cargado. ":" productos cargados. ")+"Los conceptos ya agregados mantienen sus precios.";
+      }catch(error){$("import-status").textContent="No se cambió la lista: "+error.message;}
+      event.target.value="";
+      event.target.disabled=false;
+    });
+    $("download-catalog").onclick=()=>{
+      const escape=value=>'"'+String(value).replaceAll('"','""')+'"';
+      const rows=[["id","nombre","unidad","precio","alias","rubro"],...sampleCatalog.map(p=>[p.id,p.name,p.unit,p.price,p.aliases.join("|"),p.group])];
+      const csv=rows.map(row=>row.map(escape).join(";")).join("\r\n");
+      const url=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
+      const link=document.createElement("a");link.href=url;link.download="lista-precios-ejemplo.csv";link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    };
+    $("example-hardware").onclick=()=>{$("request").value="3 bolsas de cemento, 2 litros de pintura, 15 metros de cable, 10 tornillos";clearSuggestions()};
+    $("example-workshop").onclick=()=>{$("request").value="4 litros de aceite 10W40, 1 filtro de aceite, 1 filtro de aire, 2 horas de mano de obra";clearSuggestions()};
+    $("request").addEventListener("input",clearSuggestions);
+    function clearSuggestions(){
+      suggestions=[];$("suggestions").replaceChildren();$("use-suggestions").hidden=true;$("analysis-status").textContent="";
+    }
+    $("analyze").onclick=()=>{
+      clearSuggestions();
+      const request=$("request").value.trim();
+      if(!request){$("analysis-status").textContent="Escribí un pedido para interpretar.";return;}
+      if(typeof window.parseQuote!=="function"){$("analysis-status").textContent="No se pudo cargar el intérprete local. Podés agregar conceptos manualmente.";return;}
+      try{
+        suggestions=window.parseQuote(request,catalog).filter(s=>typeof s.query==="string"&&s.query.trim());
+      }catch{
+        $("analysis-status").textContent="No se pudo interpretar el pedido. Probá separando los conceptos.";return;
+      }
+      if(!suggestions.length){$("analysis-status").textContent="No encontramos conceptos. Probá con las cantidades y nombres separados.";return;}
+      $("suggestions").replaceChildren(...suggestions.map(s=>{
+        const product=byId.get(s.id);
+        const known=product&&validQty(s.qty);
+        const item=create("li","","suggestion"+(known?"":" unmatched"));
+        const desc=create("div",(validQty(s.qty)?quantityFormat.format(s.qty)+" × ":"Cantidad pendiente · ")+(product?.name||s.query));
+        desc.append(create("small","Pedido original: "+s.query));
+        desc.append(create("small",product?"Coincidencia en lista · por "+product.unit:"Sin coincidencia segura; revisar como concepto manual."));
+        item.append(desc,create("strong",known?money.format(product.price*s.qty):"Revisar"));
+        return item;
+      }));
+      const recognized=suggestions.filter(s=>byId.has(s.id)&&validQty(s.qty)).length;
+      $("analysis-status").textContent=recognized+" de "+suggestions.length+" conceptos reconocidos. Revisá las sugerencias.";
+      $("use-suggestions").hidden=false;
+    };
+    $("use-suggestions").onclick=()=>{
+      for(const s of suggestions) lines.push(newLine(byId.get(s.id),s.qty,s.query));
+      clearSuggestions(); renderLines(); renderQuote();
+      $("analysis-status").textContent="Conceptos agregados. Verificá cantidades y precios.";
+    };
+    $("add-item").onclick=()=>{
+      const qty=$("add-qty").valueAsNumber;
+      if(!validQty(qty)){$("add-qty").reportValidity();return;}
+      lines.push(newLine(byId.get($("catalog").value),qty));renderLines();renderQuote();
+    };
+    $("custom").onclick=()=>{
+      const line=newLine(null,1,"");
+      lines.push(line);renderLines();renderQuote();
+      $("lines").querySelector('input[data-line="'+line.id+'"][data-field="name"]').focus();
+    };
+    function inputFor(line,field,type,step=""){
+      const input=document.createElement("input");
+      input.type=type;
+      input.value=line[field]??"";
+      input.dataset.line=line.id;input.dataset.field=field;
+      const label={name:"Concepto",qty:"Cantidad",price:"Precio unitario"}[field];
+      input.setAttribute("aria-label",label+" "+line.id);
+      if((field==="price"&&!validPrice(line.price))||(field==="qty"&&!validQty(line.qty))) input.classList.add("invalid");
+      if(field==="name"){input.placeholder="Descripción";input.maxLength=120;}
+      else{input.min=field==="qty"?"0.001":"0";input.max=field==="qty"?"100000":"100000000";input.step=step;input.required=true;}
+      return input;
+    }
+    function fieldBox(input,label,className){
+      const box=create("div","",className);
+      box.append(create("span",label,"mobile-label"),input);return box;
+    }
+    function lineAmount(line){
+      return validQty(line.qty)&&validPrice(line.price)?cents(line.qty*line.price):null;
+    }
+    function renderLines(){
+      $("empty").hidden=lines.length>0;
+      $("lines").replaceChildren(...lines.map(line=>{
+        const item=create("div","","line-item");
+        const desc=create("div","","line-name");
+        desc.append(inputFor(line,"name","text"),create("small",line.unit));
+        const total=create("span",lineAmount(line)===null?"Consultar":amount(lineAmount(line)),"line-total");
+        total.dataset.amount=line.id;
+        const remove=create("button","×","remove");remove.type="button";remove.dataset.remove=line.id;remove.setAttribute("aria-label","Quitar "+(line.name||"concepto"));
+        item.append(desc,fieldBox(inputFor(line,"qty","number","0.001"),"Cant.","qty-field"),fieldBox(inputFor(line,"price","number","0.01"),"Precio unit.","price-field"),total,remove);
+        return item;
+      }));
+    }
+    $("lines").addEventListener("input",event=>{
+      const input=event.target.closest("[data-line]");
+      if(!input)return;
+      const line=lines.find(l=>l.id===input.dataset.line);
+      const field=input.dataset.field;
+      line[field]=field==="name"?input.value:input.value===""?null:input.valueAsNumber;
+      if(field==="price"||field==="qty")input.classList.toggle("invalid",field==="price"?!validPrice(line.price):!validQty(line.qty));
+      const subtotal=lineAmount(line);
+      $("lines").querySelector('[data-amount="'+line.id+'"]').textContent=subtotal===null?"Consultar":amount(subtotal);
+      renderQuote();
+    });
+    $("lines").addEventListener("click",event=>{
+      const button=event.target.closest("[data-remove]");if(!button)return;
+      const index=lines.findIndex(line=>line.id===button.dataset.remove);
+      lines.splice(index,1);renderLines();renderQuote();
+    });
+    function totals(){
+      const subtotal=lines.reduce((sum,line)=>sum+(lineAmount(line)??0),0);
+      const percent=$("discount").valueAsNumber;
+      const discountValid=Number.isFinite(percent)&&percent>=0&&percent<=100;
+      const discount=discountValid?Math.round(subtotal*percent/100):0;
+      const valid=lines.length>0&&discountValid&&lines.every(line=>line.name.trim()&&lineAmount(line)!==null);
+      return {subtotal,discount,total:subtotal-discount,valid,discountValid};
+    }
+    function quoteMessage(){
+      const {subtotal,discount,total,valid}=totals();
+      if(!valid)return "Completá las cantidades, conceptos y precios antes de copiar.";
+      const message=["PRESUPUESTO DE PRUEBA — "+($("business").value.trim()||"PresuListo"),"Fecha: "+now,"Vigencia: "+$("validity").value+" días"];
+      if($("client").value.trim())message.push("Cliente: "+$("client").value.trim());
+      message.push("");
+      for(const line of lines)message.push(quantityFormat.format(line.qty)+" × "+line.name+" ("+line.unit+") — "+money.format(line.price)+" c/u = "+amount(lineAmount(line)));
+      message.push("","Subtotal: "+amount(subtotal));
+      if(discount)message.push("Descuento: "+amount(discount));
+      message.push("Total de ejemplo: "+amount(total));
+      if($("notes").value.trim())message.push("Aclaraciones: "+$("notes").value.trim());
+      message.push("Presupuesto orientativo sujeto a confirmación. No es comprobante fiscal.");
+      return message.join("\n");
+    }
+    function renderQuote(){
+      const values=totals();
+      const issuer=$("business").value.trim()||"PresuListo · Comercio de ejemplo";
+      $("quote-meta").textContent=issuer+" · "+now+" · Vigencia "+$("validity").value+" días"+($("client").value.trim()?" · Cliente: "+$("client").value.trim():"");
+      $("quote-empty").hidden=lines.length>0;
+      $("quote-lines").replaceChildren(...lines.map(line=>{
+        const item=create("li","","quote-line");
+        const label=create("div",line.name||"Concepto sin nombre");
+        label.append(create("small",(validQty(line.qty)?quantityFormat.format(line.qty):"—")+" × "+line.unit+" · "+(validPrice(line.price)?money.format(line.price):"Precio pendiente")));
+        item.append(label,create("strong",lineAmount(line)===null?"Pendiente":amount(lineAmount(line))));
+        return item;
+      }));
+      $("subtotal").textContent=amount(values.subtotal);$("discount-total").textContent=amount(values.discount);$("total").textContent=amount(values.total);
+      $("quote-notes").textContent=$("notes").value.trim();$("quote-notes").hidden=!$("notes").value.trim();
+      $("quote-error").hidden=values.valid||lines.length===0;
+      $("quote-error").textContent=!values.discountValid?"Ingresá un descuento entre 0 y 100 %.":"Revisá los conceptos sin nombre, cantidad o precio. El total parcial es ilustrativo.";
+      $("copy").disabled=$("print").disabled=!values.valid;
+      $("preview").value=quoteMessage();$("copy-status").textContent="";
+    }
+    for(const id of ["business","client","validity","discount","notes"])$(id).addEventListener("input",renderQuote);
+    $("copy").onclick=async()=>{
+      const text=quoteMessage();if(!totals().valid)return;
+      try{await navigator.clipboard.writeText(text);$("copy-status").textContent="Presupuesto copiado. Podés pegarlo en WhatsApp.";}
+      catch{$("preview").closest("details").open=true;$("preview").focus();$("preview").select();$("copy-status").textContent="Mensaje seleccionado. Copialo manualmente.";}
+    };
+    $("print").onclick=()=>{if(totals().valid)window.print()};
+    renderLines();renderQuote();
+  </script>
+</body>
+</html>

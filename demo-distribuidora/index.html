@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c55">
+  <meta name="robots" content="noindex">
+  <title>Punto Mayorista · Catálogo de demostración</title>
+  <style>
+    :root { font-family: "Segoe UI", system-ui, sans-serif; color: #183143; background: #f5f7f5; --navy: #123c55; --muted: #526875; --line: #d7e1e1; --accent: #f2ca62; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .5; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #ca7721; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1230px, 100% - 48px); margin-inline: auto; }
+    .demo { background: #e6ecea; color: #38545c; text-align: center; padding: 8px 16px; font-size: .82rem; font-weight: 600; }
+    .header { background: white; border-bottom: 1px solid var(--line); }
+    .header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 850; letter-spacing: -.6px; font-size: 1.22rem; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; background: var(--navy); color: white; border-radius: 5px; font-size: 1.35rem; }
+    .header small { color: var(--muted); }
+    .hero { background: var(--navy); color: white; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: center; gap: 40px; padding: 42px 0; }
+    .hero h1 { margin: 0; font: 800 clamp(2.6rem, 5.1vw, 4.65rem)/.98 "Bahnschrift", "Segoe UI", sans-serif; letter-spacing: -.035em; }
+    .hero p { margin: 17px 0 0; max-width: 48ch; color: #dce7ec; font-size: 1.05rem; line-height: 1.55; }
+    .hero h1 strong { color: var(--accent); }
+    .hero-inset { border-inline-start: 2px solid #5b849a; padding-left: 30px; }
+    .hero-inset b { display: block; color: var(--accent); font-size: clamp(1.65rem, 3vw, 2.3rem); margin-bottom: 5px; }
+    .hero-inset p { font-size: .92rem; margin: 0; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 365px); align-items: start; gap: 30px; margin-block: 30px 72px; }
+    h2 { margin: 0 0 14px; font-size: 1.85rem; letter-spacing: -.035em; }
+    .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) 175px; gap: 9px; margin-bottom: 13px; }
+    input, select, textarea { color: #183143; background: #fff; border: 1px solid #afc3c7; border-radius: 6px; padding: 11px 12px; min-width: 0; width: 100%; }
+    textarea { resize: vertical; }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 17px; }
+    .filters button { border: 1px solid #b9cace; color: var(--navy); background: transparent; border-radius: 5px; min-height: 38px; padding: 6px 12px; font-size: .88rem; font-weight: 700; }
+    .filters [aria-pressed=true] { background: var(--navy); color: white; border-color: var(--navy); }
+    .catalog-header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 7px; font-size: .83rem; color: var(--muted); }
+    .catalog { display: grid; gap: 8px; }
+    .product { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(105px, .8fr) auto; min-height: 113px; gap: 14px; align-items: center; padding: 13px; background: #fff; border-radius: 7px; border: 1px solid var(--line); }
+    .package { width: 64px; height: 64px; border-radius: 4px; display: grid; place-items: center; color: #123c55; background: #e4edeb; font-weight: 850; font-size: .85rem; text-align: center; }
+    .product h3 { margin: 0 0 4px; font-size: .99rem; letter-spacing: -.01em; }
+    .product .detail { display: block; font-size: .83rem; color: var(--muted); line-height: 1.25; }
+    .sku { color: #6b7e86; font-variant-numeric: tabular-nums; font-size: .74rem; margin-top: 5px; }
+    .price { font-size: 1.1rem; font-weight: 800; white-space: nowrap; }
+    .price-label, .bulk { margin-top: 4px; color: var(--muted); font-size: .78rem; line-height: 1.2; }
+    .bulk { font-weight: 700; color: #2f7358; }
+    .quantity { display: grid; grid-template-columns: 36px 31px 36px; align-items: center; }
+    .quantity button { display: grid; place-items: center; height: 40px; border: 1px solid var(--line); background: #fff; color: var(--navy); font-weight: 800; }
+    .quantity .minus { border-radius: 5px 0 0 5px; }
+    .quantity .plus { border-radius: 0 5px 5px 0; background: var(--accent); border-color: var(--accent); }
+    .quantity output { text-align: center; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .cart { position: sticky; top: 16px; background: white; border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: 9px; padding: 18px; max-height: calc(100dvh - 32px); overflow: auto; }
+    .cart-title { display: flex; align-items: center; justify-content: space-between; }
+    .cart h2 { margin: 0; font-size: 1.6rem; }
+    .empty { color: var(--muted); line-height: 1.5; padding: 16px 0; font-size: .9rem; }
+    .cart-list { margin: 8px 0 0; padding: 0; list-style: none; }
+    .cart-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 6px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+    .cart-item small { display: block; color: var(--muted); }
+    .cart-item .quantity { grid-column: 1 / -1; }
+    .total { display: flex; justify-content: space-between; gap: 10px; margin-block: 12px; font-size: 1.22rem; font-weight: 850; color: var(--navy); }
+    .savings { color: #2f7358; font-size: .85rem; margin-bottom: 12px; font-weight: 700; }
+    .fields { display: grid; gap: 9px; margin-top: 17px; }
+    .fields label { display: block; margin-bottom: 4px; font-weight: 650; font-size: .83rem; }
+    .fields input, .fields textarea, .fields select { padding: 8px; }
+    .copy { width: 100%; min-height: 47px; margin-top: 13px; padding: 8px; border: none; border-radius: 5px; background: #146641; color: white; font-weight: 800; }
+    .note { color: var(--muted); font-size: .78rem; line-height: 1.4; margin: 9px 0; }
+    details { margin: 13px 0; font-size: .83rem; color: var(--navy); }
+    details summary { cursor: pointer; font-weight: 650; }
+    #preview { width: 100%; margin-top: 8px; min-height: 115px; font-size: .8rem; }
+    .mobile-bar, .close { display: none; }
+    dialog { border: 0; padding: 0; background: transparent; color: inherit; }
+    dialog::backdrop { background: #102632aa; }
+    footer { border-top: 1px solid var(--line); padding: 20px 0 34px; color: var(--muted); font-size: .82rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media(max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .desktop-cart { display: none; }
+      .mobile-bar { position: fixed; z-index: 3; left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 8px; width: min(100% - 28px, 440px); padding: 14px; min-height: 47px; border: 0; border-radius: 6px; background: var(--navy); color: white; font-size: .94rem; font-weight: 800; box-shadow: 0 4px 16px #123c5540; }
+      .close { display: grid; place-items: center; background: #f5f7f5; color: var(--navy); width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 5px; font-size: 1.4rem; }
+      dialog { position: fixed; inset: auto 0 0; width: min(100%, 530px); max-width: none; max-height: 100dvh; }
+      dialog .cart { max-height: 91dvh; border-radius: 12px 12px 0 0; }
+      body:has(dialog[open]) { overflow: hidden; }
+      footer { padding-bottom: 84px; }
+    }
+    @media(max-width: 590px) {
+      .wrap { width: calc(100% - 30px); }
+      .header .wrap { min-height: 56px; }
+      .header small { font-size: .72rem; text-align: right; }
+      .brand { font-size: 1.07rem; }
+      .brand-mark { width: 34px; height: 34px; }
+      .hero .wrap { grid-template-columns: 1fr; gap: 16px; padding-block: 27px; }
+      .hero h1 { font-size: clamp(2.45rem, 10.3vw, 3.6rem); }
+      .hero p { font-size: .92rem; margin-top: 9px; }
+      .hero-inset { padding-left: 13px; }
+      .hero-inset b { font-size: 1.35rem; }
+      .workspace { margin-block: 23px 32px; gap: 0; }
+      .toolbar { grid-template-columns: minmax(0,1fr); }
+      .product { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 10px; padding: 10px; }
+      .product .package { grid-row: span 2; width: 49px; height: 58px; }
+      .product .price-block { grid-column: 2; }
+      .product .quantity { grid-column: 3; grid-row: 2; }
+      .product .product-name { grid-column: 2 / -1; }
+      .price { font-size: .99rem; }
+      .bulk { font-size: .72rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo">Demostración de Nube y Corte · Empresa, productos y precios ficticios</div>
+  <header class="header"><div class="wrap"><div class="brand"><span class="brand-mark" aria-hidden="true">PM</span>Punto Mayorista</div><small>Catálogo para comercios</small></div></header>
+  <div class="hero">
+    <div class="wrap">
+      <div><h1>Todo para <strong>reponer tu stock.</strong></h1><p>Elegí productos por caja o bulto, calculá tus cantidades y prepará un pedido para WhatsApp.</p></div>
+      <div class="hero-inset"><b>Precio por volumen</b><p>Desde 3 bultos del mismo producto, se aplica el precio mayorista por cantidad.</p></div>
+    </div>
+  </div>
+  <main class="workspace wrap">
+    <section aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Lista de productos</h2>
+      <div class="toolbar"><input type="search" id="search" placeholder="Buscar producto o código" aria-label="Buscar producto o código"><select id="sort" aria-label="Orden de productos"><option value="default">Orden de catálogo</option><option value="low">Menor precio</option><option value="high">Mayor precio</option><option value="name">Nombre A–Z</option></select></div>
+      <div class="filters" id="filters" role="group" aria-label="Categorías"></div>
+      <div class="catalog-header"><span id="results" role="status"></span><span>Precio por caja o bulto</span></div>
+      <div class="catalog" id="catalog"></div><p id="no-results" hidden>No encontramos productos. Probá con otra búsqueda.</p>
+      <noscript>Activá JavaScript para probar el catálogo.</noscript>
+    </section>
+    <aside class="desktop-cart" id="desktop-cart" aria-label="Carrito">
+      <div class="cart" id="cart">
+        <div class="cart-title"><h2 id="cart-title">Tu pedido</h2><button type="button" class="close" id="close-cart" aria-label="Cerrar pedido">×</button></div>
+        <p class="empty" id="empty">Agregá las cajas o bultos que necesites para empezar.</p>
+        <form id="checkout" hidden>
+          <ul class="cart-list" id="cart-list"></ul>
+          <div class="total"><span>Subtotal</span><output id="total"></output></div>
+          <p class="savings" id="savings" hidden></p>
+          <div class="fields">
+            <div><label for="business">Nombre del comercio</label><input id="business" name="business" placeholder="Opcional"></div>
+            <div><label for="delivery">Entrega</label><select id="delivery" name="delivery"><option>Retiro en depósito</option><option>Consultar envío</option></select></div>
+            <div><label for="notes">Aclaraciones</label><textarea name="notes" id="notes" rows="2" placeholder="Horario o detalle del pedido"></textarea></div>
+          </div>
+          <details><summary>Ver pedido de WhatsApp</summary><textarea id="preview" aria-label="Pedido de prueba" readonly></textarea></details>
+          <button type="submit" class="copy">Copiar pedido para WhatsApp</button>
+          <p class="note">Demostración sin destinatario ni envío real. El subtotal es de ejemplo.</p>
+          <p id="copy-status" role="status"></p>
+        </form>
+      </div>
+    </aside>
+  </main>
+  <button type="button" class="mobile-bar" id="open-cart" aria-haspopup="dialog" hidden><span id="mobile-count">Ver pedido</span><span id="mobile-total"></span></button>
+  <dialog id="cart-dialog" aria-labelledby="cart-title"></dialog>
+  <p class="sr-only" role="status" id="cart-status"></p>
+  <footer><div class="wrap">Punto Mayorista · Catálogo demostrativo de Nube y Corte</div></footer>
+  <script>
+    // Save this array as the business's catalog when adapting the prototype.
+    const products = [
+      {id: "ALM-01", name: "Arroz largo fino", category: "Almacén", pack: "10 × 1 kg", price: 18500, volume: 16900},
+      {id: "ALM-02", name: "Fideos secos", category: "Almacén", pack: "20 × 500 g", price: 22800, volume: 20900},
+      {id: "ALM-03", name: "Aceite de girasol", category: "Almacén", pack: "12 × 900 ml", price: 46800, volume: 43400},
+      {id: "ALM-04", name: "Harina 000", category: "Almacén", pack: "10 × 1 kg", price: 14800, volume: 13500},
+      {id: "BEB-01", name: "Agua sin gas", category: "Bebidas", pack: "6 × 2 L", price: 5100, volume: 4700},
+      {id: "BEB-02", name: "Gaseosa cola", category: "Bebidas", pack: "6 × 2,25 L", price: 12600, volume: 11800},
+      {id: "BEB-03", name: "Jugo de naranja", category: "Bebidas", pack: "12 × 1 L", price: 18700, volume: 17300},
+      {id: "LIM-01", name: "Detergente neutro", category: "Limpieza", pack: "12 × 750 ml", price: 22200, volume: 20300},
+      {id: "LIM-02", name: "Lavandina", category: "Limpieza", pack: "6 × 2 L", price: 9600, volume: 8700},
+      {id: "LIM-03", name: "Papel higiénico", category: "Limpieza", pack: "12 paquetes", price: 29800, volume: 27800},
+      {id: "DES-01", name: "Vasos descartables", category: "Descartables", pack: "20 × 50 unidades", price: 28400, volume: 26300},
+      {id: "DES-02", name: "Servilletas de papel", category: "Descartables", pack: "24 paquetes", price: 16400, volume: 14900}
+    ];
+    const money = new Intl.NumberFormat("es-AR", {style:"currency", currency:"ARS", maximumFractionDigits:0});
+    const counts = new Map();
+    const $ = id => document.getElementById(id);
+    const media = matchMedia("(max-width:900px)");
+    const normalize = text => text.toLocaleLowerCase("es-AR").normalize("NFD").replace(/\p{Diacritic}/gu,"");
+    let category = "Todos";
+
+    function create(tag, text = "", cls = "") {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      if (cls) el.className = cls;
+      return el;
+    }
+    function unitPrice(product, count) {
+      return count >= 3 ? product.volume : product.price;
+    }
+    function quantityControl(product) {
+      const value = counts.get(product.id) || 0;
+      const group = create("div", "", "quantity");
+      for (const [amount, symbol, cls, label] of [[-1,"−","minus","Quitar un bulto de"],[1,"+","plus","Agregar un bulto de"]]) {
+        const button = create("button", symbol, cls);
+        button.type = "button";
+        button.dataset.id = product.id;
+        button.dataset.amount = amount;
+        button.setAttribute("aria-label", label + " " + product.name);
+        button.disabled = amount < 0 ? value === 0 : value >= 999;
+        if (amount > 0) group.append(create("output", String(value)));
+        group.append(button);
+      }
+      return group;
+    }
+    for (const name of ["Todos", ...new Set(products.map(product => product.category))]) {
+      const button = create("button", name);
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(name === category));
+      button.onclick = () => {
+        category = name;
+        for (const control of $("filters").children) control.setAttribute("aria-pressed", String(control === button));
+        renderCatalog();
+      };
+      $("filters").append(button);
+    }
+    function renderCatalog() {
+      const query = normalize($("search").value.trim());
+      const visible = products.filter(p => (category === "Todos" || p.category === category) &&
+        normalize([p.name,p.id,p.category,p.pack].join(" ")).includes(query));
+      if ($("sort").value === "low") visible.sort((a,b) => a.price-b.price);
+      if ($("sort").value === "high") visible.sort((a,b) => b.price-a.price);
+      if ($("sort").value === "name") visible.sort((a,b) => a.name.localeCompare(b.name,"es"));
+      $("results").textContent = visible.length + (visible.length === 1 ? " producto" : " productos");
+      $("no-results").hidden = visible.length > 0;
+      $("catalog").replaceChildren(...visible.map(p => {
+        const item = create("article", "", "product");
+        const pack = create("div", p.category.slice(0,3).toUpperCase(), "package");
+        const description = create("div", "", "product-name");
+        description.append(create("h3",p.name), create("span",p.pack,"detail"),create("div",p.id,"sku"));
+        const price = create("div","","price-block");
+        price.append(create("div", money.format(unitPrice(p,counts.get(p.id)||0)),"price"),
+          create("div","Por bulto","price-label"),
+          create("div","3+ bultos: "+money.format(p.volume),"bulk"));
+        item.append(pack,description,price,quantityControl(p));
+        return item;
+      }));
+    }
+    function orderDetails() {
+      const rows = products.filter(p => counts.has(p.id)).map(p => {
+        const count = counts.get(p.id);
+        const unit = unitPrice(p,count);
+        return {p,count,unit,subtotal:unit*count,saving:(p.price-unit)*count};
+      });
+      return {
+        rows,
+        count: rows.reduce((n,r)=>n+r.count,0),
+        total: rows.reduce((n,r)=>n+r.subtotal,0),
+        saving: rows.reduce((n,r)=>n+r.saving,0)
+      };
+    }
+    function message() {
+      const {rows,total} = orderDetails();
+      const lines = ["Hola Punto Mayorista! Este es un pedido de prueba:", ""];
+      for (const {p,count,unit,subtotal} of rows) {
+        lines.push(count+" bulto(s) de "+p.name+" ("+p.pack+") · "+p.id+" — "+money.format(unit)+" c/u · "+money.format(subtotal));
+      }
+      lines.push("", "Subtotal de ejemplo: "+money.format(total),"Entrega: "+$("delivery").value);
+      if ($("business").value.trim()) lines.push("Comercio: "+$("business").value.trim());
+      if ($("notes").value.trim()) lines.push("Aclaraciones: "+$("notes").value.trim());
+      return lines.join("\n");
+    }
+    function renderOrder() {
+      const {rows,count,total,saving} = orderDetails();
+      $("cart-list").replaceChildren(...rows.map(({p,subtotal,count}) => {
+        const item = create("li","","cart-item");
+        const label = create("div");
+        label.append(create("strong",p.name), create("small",count+" bulto(s) · "+p.pack));
+        item.append(label,create("strong",money.format(subtotal)),quantityControl(p));
+        return item;
+      }));
+      $("empty").hidden = count > 0;
+      $("checkout").hidden = count === 0;
+      $("open-cart").hidden = count === 0;
+      $("total").textContent = $("mobile-total").textContent = money.format(total);
+      $("mobile-count").textContent = "Ver pedido · "+count+(count === 1 ? " bulto" : " bultos");
+      $("savings").hidden = saving === 0;
+      $("savings").textContent = "Ahorrás "+money.format(saving)+" por cantidad";
+      $("cart-status").textContent = "Pedido actualizado: "+count+" bultos.";
+      $("preview").value = message();
+    }
+    function changeQuantity(event) {
+      const button = event.target.closest("button[data-id]");
+      if (!button || button.disabled) return;
+      const {id,amount} = button.dataset;
+      const value = (counts.get(id)||0)+Number(amount);
+      if (value > 0) counts.set(id,value); else counts.delete(id);
+      renderCatalog();
+      renderOrder();
+      const selector = 'button[data-id="'+id+'"][data-amount="'+amount+'"]';
+      const replacement = event.currentTarget.querySelector(selector);
+      if (replacement && !replacement.disabled) replacement.focus();
+      else if (event.currentTarget === $("cart-list") && !counts.size && $("cart-dialog").open) $("close-cart").focus();
+    }
+    $("catalog").addEventListener("click",changeQuantity);
+    $("cart-list").addEventListener("click",changeQuantity);
+    $("search").addEventListener("input",renderCatalog);
+    $("sort").addEventListener("change",renderCatalog);
+    $("checkout").addEventListener("input",()=>{$("preview").value=message();$("copy-status").textContent="";});
+    $("checkout").addEventListener("submit",async event=>{
+      event.preventDefault();
+      if (!counts.size) return;
+      const preview = $("preview");
+      preview.value = message();
+      try {
+        await navigator.clipboard.writeText(preview.value);
+        $("copy-status").textContent = "Pedido copiado. Podés pegarlo en WhatsApp.";
+      } catch {
+        preview.closest("details").open = true;
+        preview.focus();
+        preview.select();
+        $("copy-status").textContent = "Seleccionamos el mensaje. Copialo para usarlo en WhatsApp.";
+      }
+    });
+    function placeCart() {
+      if ($("cart-dialog").open && !media.matches) $("cart-dialog").close();
+      (media.matches ? $("cart-dialog") : $("desktop-cart")).append($("cart"));
+    }
+    media.addEventListener("change",placeCart);
+    $("open-cart").onclick = ()=>$("cart-dialog").showModal();
+    $("close-cart").onclick = ()=>$("cart-dialog").close();
+    $("cart-dialog").addEventListener("click", event=>{if(event.target===$("cart-dialog")) $("cart-dialog").close();});
+    renderCatalog();
+    renderOrder();
+    placeCart();
+  </script>
+</body>
+</html>
