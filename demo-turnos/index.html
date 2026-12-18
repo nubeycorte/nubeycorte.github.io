@@ -75,11 +75,16 @@
   .bar .info b{color:var(--txt);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bar .btn{width:auto;margin:0;padding:12px 18px}
   @media(min-width:900px){.bar{display:none}}
-  footer{text-align:center;color:#6b7280;font-size:12px;padding:20px}
+  footer{text-align:center;color:#6b7280;font-size:12px;padding:6px 20px 110px}
+  .btn.wa{background:#25d366;color:#0b2e1a}
+  .cta{max-width:640px;margin:10px auto 0;padding:24px 20px;text-align:center;background:#171a22;border:1px solid var(--line);border-radius:16px}
+  .cta h2{margin:0 0 8px;font-size:21px}
+  .cta p{color:var(--mut);margin:0 0 16px;font-size:14px;line-height:1.45}
+  .cta-btn{display:inline-block;background:#25d366;color:#0b2e1a;font-weight:800;padding:13px 20px;border-radius:12px;text-decoration:none}
 </style>
 </head>
 <body>
-<div class="demo" role="note">DEMO de Nube y Corte · Negocio ficticio. No se reserva ni se envía nada.</div>
+<div class="demo" role="note">Demo de Nube y Corte · Barbería de ejemplo · Probala: el turno llega por WhatsApp</div>
 
 <header>
   <div class="wrap">
@@ -132,7 +137,7 @@
     <aside class="side">
       <section class="sum" aria-labelledby="t4" id="resumen">
         <h2 id="t4"><span class="n">4</span>Tu solicitud</h2>
-        <p class="hint">Revisala y copiá el mensaje de prueba.</p>
+        <p class="hint">Revisala y mandala por WhatsApp.</p>
         <dl>
           <dt>Servicio</dt><dd id="rSvc">—</dd>
           <dt>Día</dt><dd id="rDia">—</dd>
@@ -140,8 +145,9 @@
           <dt>Precio</dt><dd id="rPrecio">—</dd>
         </dl>
         <div class="msg" id="msg" aria-live="polite">Elegí servicio, día y horario para ver el mensaje.</div>
-        <button class="btn" id="copiar" disabled>Copiar mensaje</button>
-        <button class="btn sec" id="wa" disabled>Enviar por WhatsApp (desactivado en la demo)</button>
+        <button class="btn sec" id="copiar" disabled>Copiar mensaje</button>
+        <button class="btn wa" id="wa" disabled>Pedir turno por WhatsApp</button>
+        <p class="note">En esta demo el pedido le llega a Nube y Corte. En la tuya, le llega directo al WhatsApp de tu barbería.</p>
         <p class="note">⏳ Es una <b>solicitud</b>: el turno queda reservado cuando la barbería te confirma por WhatsApp.</p>
       </section>
     </aside>
@@ -154,7 +160,8 @@
 </div>
 <div class="toast" id="toast" role="status">Mensaje copiado ✓</div>
 
-<footer>Demo hecha por Nube y Corte · Datos y negocio ficticios</footer>
+<section class="cta"><h2>¿La querés para tu barbería?</h2><p>La armamos con tus servicios, precios y horarios. Tus clientes piden turno a cualquier hora y vos confirmás por WhatsApp.</p><a class="cta-btn" href="https://wa.me/5492646308916?text=Hola!%20Vi%20la%20demo%20de%20turnos%20y%20me%20interesa%20para%20mi%20barberia" target="_blank" rel="noopener">Escribinos por WhatsApp</a></section>
+<footer>Hecho por Nube y Corte · San Juan</footer>
 
 <script>
 const SERVICIOS = [
@@ -260,6 +267,7 @@ function pintarResumen(){
   const m = mensaje();
   $('msg').textContent = m || 'Elegí servicio, día y horario para ver el mensaje.';
   $('copiar').disabled = !m;
+  $('wa').disabled = !m;
   $('irResumen').disabled = !m;
   $('barTxt').textContent = m ? `${st.svc.nombre} · ${st.dia.toLocaleDateString('es-AR',{weekday:'short',day:'numeric'})} ${hhmm(st.hora)}` : (st.svc ? st.svc.nombre + ' · falta horario' : 'Elegí servicio y horario');
 }
@@ -268,6 +276,7 @@ function render(){ pintarServicios(); pintarDias(); pintarSlots(); pintarResumen
 $('nombre').addEventListener('input', pintarResumen);
 $('nota').addEventListener('input', pintarResumen);
 $('irResumen').onclick = () => $('resumen').scrollIntoView({behavior:'smooth', block:'start'});
+$('wa').onclick = () => { const m = mensaje(); if (m) window.open('https://wa.me/5492646308916?text=' + encodeURIComponent(m), '_blank', 'noopener'); };
 $('copiar').onclick = async () => {
   const m = mensaje(); if (!m) return;
   let copied = false;
