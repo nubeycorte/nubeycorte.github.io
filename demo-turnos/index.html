@@ -160,7 +160,7 @@
 </div>
 <div class="toast" id="toast" role="status">Mensaje copiado ✓</div>
 
-<section class="cta"><h2>¿La querés para tu barbería?</h2><p>La armamos con tus servicios, precios y horarios. Tus clientes piden turno a cualquier hora y vos confirmás por WhatsApp.</p><a class="cta-btn" href="https://wa.me/5492646308916?text=Hola!%20Vi%20la%20demo%20de%20turnos%20y%20me%20interesa%20para%20mi%20barberia" target="_blank" rel="noopener">Escribinos por WhatsApp</a></section>
+<section class="cta"><h2>¿La querés para tu barbería?</h2><p>La armamos con tus servicios, precios y horarios. Tus clientes piden turno a cualquier hora y vos confirmás por WhatsApp.</p><a class="cta-btn" href="https://wa.me/5492644116442?text=Hola!%20Vi%20la%20demo%20de%20turnos%20y%20me%20interesa%20para%20mi%20barberia" target="_blank" rel="noopener">Escribinos por WhatsApp</a></section>
 <footer>Hecho por Nube y Corte · San Juan</footer>
 
 <script>
@@ -276,7 +276,7 @@ function render(){ pintarServicios(); pintarDias(); pintarSlots(); pintarResumen
 $('nombre').addEventListener('input', pintarResumen);
 $('nota').addEventListener('input', pintarResumen);
 $('irResumen').onclick = () => $('resumen').scrollIntoView({behavior:'smooth', block:'start'});
-$('wa').onclick = () => { const m = mensaje(); if (m) window.open('https://wa.me/5492646308916?text=' + encodeURIComponent(m), '_blank', 'noopener'); };
+$('wa').onclick = () => { const m = mensaje(); if (m) window.open('https://wa.me/5492644116442?text=' + encodeURIComponent(m), '_blank', 'noopener'); };
 $('copiar').onclick = async () => {
   const m = mensaje(); if (!m) return;
   let copied = false;
