@@ -1,0 +1,1 @@
+{"name": "Stratus Restaurant", "short_name": "Stratus", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#1f1f1f", "theme_color": "#1f1f1f", "icons": [{"src": "img/perfil.jpg", "sizes": "192x192", "type": "image/jpeg"}]}
