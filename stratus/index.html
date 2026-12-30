@@ -342,7 +342,7 @@ nav .chip{transition:background .2s,color .2s}
   if(o){const x=hijos[de][+o.dataset.ag];cart[x.n]=(cart[x.n]||0)+1;if(grupo[de].elige){cart[de]--;if(!cart[de])delete cart[de]}cerrar();refresca();return}
   if(e.target===w||e.target.closest('#nyc-ag .fin')){cerrar();return}
   const m=e.target.closest('[data-m]');
-  if(m&&hijos[m.dataset.m]&&!grupo[m.dataset.m].elige&&!cart[m.dataset.m]){let q=0;hijos[m.dataset.m].forEach(x=>{if(cart[x.n]){delete cart[x.n];q=1}});if(q)refresca()}
+  if(m&&hijos[m.dataset.m]&&!grupo[m.dataset.m].elige){const max=cart[m.dataset.m]||0;let q=0;hijos[m.dataset.m].forEach(x=>{if((cart[x.n]||0)>max){if(max)cart[x.n]=max;else delete cart[x.n];q=1}});if(q)refresca()}
   if(w.classList.contains('on')){pinta();return}
   if(tocado&&grupo[tocado]){de=tocado;w.innerHTML='';pinta();w.classList.add('on')}
  });
